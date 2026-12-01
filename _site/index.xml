@@ -10,7 +10,19 @@
 <atom:link href="https://jiwasawa.github.io/blog_jp/index.xml" rel="self" type="application/rss+xml"/>
 <description>機械学習・AIに関する話題を中心に書いています。</description>
 <generator>quarto-1.8.27</generator>
-<lastBuildDate>Thu, 26 Nov 2026 15:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 15:00:00 GMT</lastBuildDate>
+<item>
+  <title>Will DePue: 23歳の異端児が語るフロンティアAIの現在地と、OpenAIのADHD的カルチャー</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/will-depue/</link>
+  <description><![CDATA[ 23歳の異端児Will DePueが語る、OpenAIのADHD的カルチャーとAnthropicの対比、AIの意識、資本主義のデータ覇権、そしてクリエイティブ産業への衝撃から「Slow Zone」という未来像まで、フロンティアAIの現在地を赤裸々に分析する。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/will-depue/</guid>
+  <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/will-depue/202612010934.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>DHH: macOSとWindowsの終焉、あるいはエージェントネイティブOS「Omarchy」が示すハッカーカルチャーの復権</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
@@ -119,18 +131,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/gpu-mode-lecture3/</guid>
   <pubDate>Thu, 05 Nov 2026 15:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/gpu-mode-lecture3/202611052119.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>米中間選挙: データセンター建設ブームの行く末と超党派の反発</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/midterm-sa/</link>
-  <description><![CDATA[ USのデータセンター建設ラッシュは、選挙結果よりも州や地方の規制強化が鍵となり、2027年は安泰だが2028年以降はコスト増と透明性向上を迫られる。 ]]></description>
-  <category>AI</category>
-  <category>Podcast</category>
-  <category>SemiAnalysis</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/midterm-sa/</guid>
-  <pubDate>Wed, 04 Nov 2026 15:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/midterm-sa/202611050919.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
