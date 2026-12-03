@@ -10,7 +10,19 @@
 <atom:link href="https://jiwasawa.github.io/blog_jp/index.xml" rel="self" type="application/rss+xml"/>
 <description>機械学習・AIに関する話題を中心に書いています。</description>
 <generator>quarto-1.8.27</generator>
-<lastBuildDate>Mon, 30 Nov 2026 15:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 15:00:00 GMT</lastBuildDate>
+<item>
+  <title>Florian Brand: AIベンチマークの虚像とEvals Industrial Complexの真実</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/</link>
+  <description><![CDATA[ Florian Brand氏へのインタビューを通して、AIベンチマークのスコアがモデルの真の知能を測っていない実態や、「Evals Industrial Complex」に潜む利益相反、そしてプロダクト開発者が真の視座を持つべき点を分析する。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/</guid>
+  <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/202612021103.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Will DePue: 23歳の異端児が語るフロンティアAIの現在地と、OpenAIのADHD的カルチャー</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
@@ -120,17 +132,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/anthropic-s1-2/</guid>
   <pubDate>Sun, 08 Nov 2026 15:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/anthropic-s1-2/202611092247.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>Pythonから始めるCUDAカーネル入門：グレースケール変換から行列乗算まで</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/gpu-mode-lecture3/</link>
-  <description><![CDATA[ Jeremy Howardの講義をもとに、PyTorchを用いてCUDAの基本的な考え方を学びます ]]></description>
-  <category>CUDA</category>
-  <category>GPU</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/gpu-mode-lecture3/</guid>
-  <pubDate>Thu, 05 Nov 2026 15:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/gpu-mode-lecture3/202611052119.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
