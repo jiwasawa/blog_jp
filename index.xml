@@ -10,7 +10,19 @@
 <atom:link href="https://jiwasawa.github.io/blog_jp/index.xml" rel="self" type="application/rss+xml"/>
 <description>機械学習・AIに関する話題を中心に書いています。</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>CognitionとScott Wuが描く、ポストAGI時代の「資本」と「労働」の再定義</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/cognition-scott-wu/</link>
+  <description><![CDATA[ Cognition AIのCEO Scott Wuが語る、Devinのエンタープライズ浸透戦略とポストAGI時代における「資本」と「労働」の再定義、そしてそれを支える採用・営業戦略を分析する。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/cognition-scott-wu/</guid>
+  <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/cognition-scott-wu/202612101033.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
+</item>
 <item>
   <title>G2i: LLMの死命を制する「データ」の力学：Frontier Labsの思惑とHuman Dataのパラダイムシフト</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
@@ -121,19 +133,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/satya-software-factory/</guid>
   <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/satya-software-factory/202611191704.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
-</item>
-<item>
-  <title>データラベリングの終焉とHandshake AIが暴く「賢いLLM」の愚かさ</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/handshake-latent-space/</link>
-  <description><![CDATA[ Handshake AIの専門家による「Expert data authoring」が、LLMの限界とAI安全性のパラダイムを刷新し、データ市場を1,000億ドル規模へと導く様をLife SciencesとAlignmentの領域から掘り下げる。 ]]></description>
-  <category>LLM</category>
-  <category>AI</category>
-  <category>Podcast</category>
-  <category>Latent Space Podcast</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/handshake-latent-space/</guid>
-  <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/handshake-latent-space/202611170837.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 </channel>
 </rss>
