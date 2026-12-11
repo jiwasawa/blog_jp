@@ -56,3 +56,9 @@
     text-align: left;
   }
 }
+
+/* Mermaid subgraphs: Quarto's default theme fills them with dark grey */
+.cluster rect {
+  fill: #f8f9fa !important;
+  stroke: #adb5bd !important;
+}
