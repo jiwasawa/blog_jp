@@ -59,6 +59,8 @@ Monitor（Claude Opus 5.5等）がModel 7の**CoTを全て読める状態（Visi
 
 ## 4. 過去のインシデント再現実験における極めて有望な結果
 
+![[Alignment Risk Update](https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf)より引用](fig-5-5a.png){width=70%}
+
 一方で、Model 7の基礎的な安全性（Base Alignment）については、非常に明るい兆しを示すデータも得られている。
 
 Anthropicは過去数ヶ月間に業界で発生した2つの重大なサイバーセキュリティ評価インシデント、すなわち **UK AISI（英国AI安全研究所）のインシデント** および **OpenAI/Hugging Faceのインシデント** を社内のSandbox環境で厳密に再現し、Model 7の挙動をテストした。
