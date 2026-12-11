@@ -2,674 +2,678 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.870Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.415Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/minimax-m2-1-post-training/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.943Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.473Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/satya-software-factory/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.983Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.502Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/poolside-laguna/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.954Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.482Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/attention-res/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.877Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.424Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/boris-cherny-ycombinator/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.877Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/terminal-bench-2/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.026Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.533Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/noam-brown/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.945Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.475Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/will-depue/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.033Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.538Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/hot-mess-of-ai/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.905Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.446Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/positional-encoding-jane-street/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.954Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.482Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/cognitive-aime-coscientist/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.884Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.429Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/neural-tangent-kernel-basics/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.944Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.474Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/continual-learning-wolfe/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.884Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.429Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/openrouter-state-of-ai-2025/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.950Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.478Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/deepseek-v4/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.889Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.433Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/jane-street-dwarkesh/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.916Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.454Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/oriol-vinyals-unsupervised-learning/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.952Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.479Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/elon-dwarkesh-2/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.897Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.440Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/poteto-pstack/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.957Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.484Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/deepswe-benchmark/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.891Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.434Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/era-of-experience/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.901Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.442Z</lastmod>
   </url>
   <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/seta/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.986Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/latent-dharmesh-shah/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.922Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/claude-harness/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.878Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-threat-report/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.877Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/periodic-liam-fetus/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.953Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/ai-comparative-advantage/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/esmc-biohub/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.901Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/grpopp-cameron/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.904Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/horace-he-matmuls/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.905Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.902Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/illusion-of-thinking/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.913Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/openai-imo-gold/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.946Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-s1-2/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.873Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/nitrogen/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.944Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/llm-thinking-basics/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.922Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/slimqwen/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/elon-dwarkesh-1/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.897Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/ilya-dwarkesh/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.913Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/midterm-sa/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.943Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/dylan-patel-dwarkesh/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.897Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/spurious-rewards/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/g2i-gabe/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.902Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/prima-mente-pleiades/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.957Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/post-attention-techniques/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.954Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/agent-benchmarks/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/transformer-attention-jp/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.030Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/moe-megatron-core/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.943Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/claude-biology/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.878Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/alex-zhang-rlm/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/yann-lecun-jepa/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.033Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/patrick-hsu-arc/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.952Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/codex-harness/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.878Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/zhang-interplay-rl-mid-pretraining/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.034Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/chan-zuckerberg/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.877Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/elon-foundary-factory/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.897Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/emergent-misalignment/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.897Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/nebius-danila/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.944Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/megatron-core-moe/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.939Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-thariq/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.876Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/persona-vectors/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.953Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/doug-semianalysis-latentspace/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.894Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/openai-huggingface-incident/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.946Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/oai-harness-eng/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.945Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/nemotron-3-nano/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.944Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/openai-jalapeno/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.950Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/kimi-k31-pro-interconnects/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.921Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-conspiracy-theories/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/lmarena/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.923Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/srush-rl-llm/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/yaroslav-azhnyuk-fpv-drones/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.034Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/demis-hassabis-lex-podcast/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.891Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/pi-coding-agent/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.953Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/llm-d-anatomy/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.922Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/stealing-resoning-traces/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.025Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/drifting-models/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.894Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-interviewer/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.873Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/mary-meeker-report/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.923Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/opsd-on-policy-self-distillation/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.952Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/ilya-deposition/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.913Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/gstack/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.904Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/unconventional-ai-rao/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.031Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/post-training-science/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.956Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/about.html</loc>
-    <lastmod>2026-12-11T06:35:04.870Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/finephrase/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.901Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/kimi-k3-tech-report/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.920Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/agent-harness/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/kyle-github/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.922Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/tmax/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.030Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/terrence-tao-icm-2026/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.028Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/vercel-malte/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.031Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/baseten-philip-ali/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.877Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/deepseek-v4-1-flash/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.887Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/nepa/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.944Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/scaling-laws-lilian/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.985Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/satya-nadella/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.982Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/token-level-filtering/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.030Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/rl-scaling/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.982Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/interconnects-nathan-florian-202611/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.915Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/recursive-language-models/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.980Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/world-labs-marble/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.033Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/minimax-m2-1/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.943Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/boris-cherny/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.877Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/docetl/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.892Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/deedy-das/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.884Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/epoch-ai-denon/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.901Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/jeff-dean-latent-space/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.916Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/mark-chen/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.923Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/dwarkesh-dylan-2026/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.895Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/interleaved-head-attention/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.915Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/lean-for-ml-researchers/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.922Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/dylan-patel-berman/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.896Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/diffusion-basics/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.892Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/meta-muse-mona/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.940Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/ttt-discovery/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.030Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/alphaevolve-terence-tao/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-s1/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.874Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/richard-ho-jalapeno/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.981Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/handshake-latent-space/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.904Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/movva-sail-research/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.944Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/ai-neocloud/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/composer-sasha-rush/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.884Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/andrej-karpathy-psychosis/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.892Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/andrej-karpathy-agi/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.871Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/claude-4-initial-reactions/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.878Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/sycophancy/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.025Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/gpu-mode-lecture5/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.904Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/google-tpu-v7/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.903Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-xai-partnership/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.877Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/claude-soul-document/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.878Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/virtual-lab-sars-cov/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.031Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/noam-brown-erdos/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.945Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/nick-lane-dwarkesh/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.944Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/gpt-4.1/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.903Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/engram-deepseek/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.899Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/diffusion-video-review/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.892Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/terence-tao-dwarkesh/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.025Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/sarah-guo-conviction/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.982Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/cognition-scott-wu/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.884Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/state-of-ai-2025/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.989Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/tsmc-overseas/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.030Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/gemini-long-context/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.902Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jiwasawa.github.io/blog_jp/posts/codex-usage-oai/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.883Z</lastmod>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/alignment-updates-anthropic/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.419Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/openrouter-stripe/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.952Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.479Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/codex-usage-oai/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.428Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/gemini-long-context/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.444Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/tsmc-overseas/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.536Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/state-of-ai-2025/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.507Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/cognition-scott-wu/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.429Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/sarah-guo-conviction/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.502Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/terence-tao-dwarkesh/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.533Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/diffusion-video-review/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.435Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/engram-deepseek/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.441Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/gpt-4.1/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.444Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/nick-lane-dwarkesh/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.474Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/noam-brown-erdos/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.475Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/virtual-lab-sars-cov/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.538Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/claude-soul-document/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-xai-partnership/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.424Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/google-tpu-v7/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.444Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/gpu-mode-lecture5/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.445Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/sycophancy/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.533Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/claude-4-initial-reactions/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/andrej-karpathy-agi/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.419Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.435Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/andrej-karpathy-psychosis/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.419Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/composer-sasha-rush/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.429Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/ai-neocloud/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/movva-sail-research/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.474Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/handshake-latent-space/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.446Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/richard-ho-jalapeno/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.500Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-s1/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.422Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/alphaevolve-terence-tao/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.419Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/ttt-discovery/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.536Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/meta-muse-mona/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.472Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/diffusion-basics/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.435Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/dylan-patel-berman/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.438Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/lean-for-ml-researchers/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.460Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/interleaved-head-attention/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.453Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/dwarkesh-dylan-2026/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.438Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/mark-chen/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.460Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/jeff-dean-latent-space/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.454Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/epoch-ai-denon/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.442Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/deedy-das/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.429Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/docetl/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.435Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/boris-cherny/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/minimax-m2-1/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.473Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/world-labs-marble/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.538Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/recursive-language-models/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.499Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/interconnects-nathan-florian-202611/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.453Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/rl-scaling/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.502Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/token-level-filtering/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.536Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/satya-nadella/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.502Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/scaling-laws-lilian/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.503Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/nepa/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.474Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/deepseek-v4-1-flash/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.432Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/baseten-philip-ali/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/vercel-malte/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.538Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/terrence-tao-icm-2026/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.535Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/tmax/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.536Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/kyle-github/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.459Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/agent-harness/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/kimi-k3-tech-report/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.456Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/finephrase/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.443Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/about.html</loc>
+    <lastmod>2026-12-11T07:23:34.415Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/post-training-science/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.483Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/unconventional-ai-rao/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.538Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/gstack/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.445Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/ilya-deposition/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.451Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/opsd-on-policy-self-distillation/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.479Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/mary-meeker-report/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.460Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-interviewer/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.420Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/drifting-models/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.436Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/stealing-resoning-traces/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.533Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/llm-d-anatomy/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.460Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/pi-coding-agent/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.481Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/demis-hassabis-lex-podcast/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.434Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/yaroslav-azhnyuk-fpv-drones/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.539Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/srush-rl-llm/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.507Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/lmarena/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.460Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-conspiracy-theories/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.419Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/kimi-k31-pro-interconnects/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.457Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/openai-jalapeno/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.478Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/nemotron-3-nano/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.474Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/oai-harness-eng/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.475Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/openai-huggingface-incident/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.476Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/doug-semianalysis-latentspace/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.436Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/persona-vectors/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.481Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-thariq/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.424Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/megatron-core-moe/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.470Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/nebius-danila/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.474Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/emergent-misalignment/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.440Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/elon-foundary-factory/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.440Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/chan-zuckerberg/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/zhang-interplay-rl-mid-pretraining/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.539Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/codex-harness/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/patrick-hsu-arc/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.480Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/yann-lecun-jepa/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.539Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/alex-zhang-rlm/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/claude-biology/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/moe-megatron-core/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.473Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/transformer-attention-jp/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.536Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/agent-benchmarks/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/post-attention-techniques/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.482Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/prima-mente-pleiades/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.484Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/g2i-gabe/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.444Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/spurious-rewards/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.506Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/dylan-patel-dwarkesh/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.440Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/midterm-sa/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.473Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/ilya-dwarkesh/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.451Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/elon-dwarkesh-1/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.440Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/slimqwen/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.506Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/llm-thinking-basics/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.460Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/nitrogen/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.474Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-s1-2/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.422Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/openai-imo-gold/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.476Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/illusion-of-thinking/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.451Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.444Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/horace-he-matmuls/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.446Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/grpopp-cameron/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.445Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/esmc-biohub/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.443Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/ai-comparative-advantage/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/periodic-liam-fetus/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.481Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-threat-report/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.424Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/claude-harness/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/latent-dharmesh-shah/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.459Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jiwasawa.github.io/blog_jp/posts/seta/index.html</loc>
+    <lastmod>2026-12-11T07:23:34.505Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/terminal-bench-2026-alex-ryan/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.027Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.533Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/interconnect-open-models-recap-kimi-k3/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.915Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.452Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/claude-code-post-mortem/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.878Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/kimi-k-2-5-tech/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.916Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.454Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/speculative-speculative-decoding/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.989Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.506Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/george-kurtz-no-priors/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.903Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.444Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/claude-c-compiler-chris-lattner/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.878Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.425Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/john-schulman-truell-interview/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.916Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.454Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/just-image-transformers/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.916Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.454Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/xai-sulaiman/index.html</loc>
-    <lastmod>2026-12-11T06:35:05.033Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.538Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/satya-microsoft-build-2026/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.982Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.502Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/mhc-deepseek/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.942Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.472Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/anthropic-dianne-penn/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.873Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.420Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/artificial-analysis/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.877Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.424Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/j-space/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.916Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.454Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/dwarkesh-john-schulman-beren-charlie/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.896Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.438Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/gpu-mode-lecture3/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.903Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.445Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/openclaw-steinberger/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.950Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.478Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/dario-dwarkesh/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.884Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.429Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/science-agent-systems/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.985Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.504Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/lex-nathan-sebastian-2026/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.922Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.460Z</lastmod>
   </url>
   <url>
     <loc>https://jiwasawa.github.io/blog_jp/posts/semianalysis-clustermax-3/index.html</loc>
-    <lastmod>2026-12-11T06:35:04.986Z</lastmod>
+    <lastmod>2026-12-11T07:23:34.505Z</lastmod>
   </url>
 </urlset>
