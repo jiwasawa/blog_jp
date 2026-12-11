@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Junichiro Iwasawa">
+<meta name="description" content="AIが生成する長大な証明やコードをどう信頼するかという問いを出発点に、Leanによる形式検証の仕組み、検査を通った証明が保証することとしないこと、そしてエージェント時代に人間が監査すべき点を解説する。">
+
+<title>AIが書いた証明をどこまで信じてよいか：Leanによる形式検証入門</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8BXHXPDSCJ"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8BXHXPDSCJ', { 'anonymize_ip': true});
+</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="AIが書いた証明をどこまで信じてよいか：Leanによる形式検証入門 – miscellaneous notes">
+<meta property="og:description" content="AIが生成する長大な証明やコードをどう信頼するかという問いを出発点に、Leanによる形式検証の仕組み、検査を通った証明が保証することとしないこと、そしてエージェント時代に人間が監査すべき点を解説する。">
+<meta property="og:image" content="https://jiwasawa.github.io/blog_jp/posts/lean-for-ml-researchers/202612102213.jpg">
+<meta property="og:site_name" content="miscellaneous notes">
+<meta property="og:image:height" content="600">
+<meta property="og:image:width" content="600">
+<meta name="twitter:title" content="AIが書いた証明をどこまで信じてよいか：Leanによる形式検証入門 – miscellaneous notes">
+<meta name="twitter:description" content="AIが生成する長大な証明やコードをどう信頼するかという問いを出発点に、Leanによる形式検証の仕組み、検査を通った証明が保証することとしないこと、そしてエージェント時代に人間が監査すべき点を解説する。">
+<meta name="twitter:image" content="https://jiwasawa.github.io/blog_jp/posts/lean-for-ml-researchers/202612102213.jpg">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="ウェブサイト">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">miscellaneous notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Junichiro Iwasawa</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/jiwasawa"> <i class="bi bi-twitter" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/junichiro-iwasawa-875b37130/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jiwasawa"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">AIが書いた証明をどこまで信じてよいか：Leanによる形式検証入門</h1>
+                  <div>
+        <div class="description">
+          AIが生成する長大な証明やコードをどう信頼するかという問いを出発点に、Leanによる形式検証の仕組み、検査を通った証明が保証することとしないこと、そしてエージェント時代に人間が監査すべき点を解説する。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">LLM</div>
+                <div class="quarto-category">AI</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p>Junichiro Iwasawa </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">公開</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">2026年12月11日</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+<p>AIは今、数学とソフトウェアの両方で<em>非常に長い</em>出力を生み出すようになりました。何ページにもわたる証明や、何百万行にも及ぶコードベースがその例です。こうした成果物を生み出すコストは下がりつつあります。しかし、それを信頼してよいかどうかを判断するコストは下がっていません。人間が丁寧に読む、テストを書く、AI自身に確認させる、といった通常の方法では、この規模の出力に追いつけなくなりつつあります。</p>
+<p>この問題に対するひとつの答えが形式検証であり、その代表的なツールがLeanです。Leanは対話型定理証明支援系です。数学的な言明とその証明を厳密な形式言語で記述し、それをコンピュータが機械的に検査します。Leanは数学のやり方とコードの書き方を変えつつあり、機械学習に携わる人にとっても、その基礎を知っておく意味は大きくなっています。</p>
+<p>本記事では、次の順に話を進めます。</p>
+<ul>
+<li>AIの出力に対して、なぜ形式検証が必要なのか</li>
+<li>Leanが証明をどのような仕組みで検査しているのか</li>
+<li>検査を通った証明が何を保証し、何を保証しないのか</li>
+<li>形式的証明がどのような構造をもち、どこまで自動化できるのか</li>
+<li>エージェントを使って実際に形式化を進めた事例</li>
+</ul>
+<p>最後まで読むと、AIが書いた証明のうちどこまでを機械に任せてよく、どこに人間の確認が必要なのかを判断できるようになるはずです。</p>
+<section id="aiの出力を信頼するという問題" class="level2">
+<h2 class="anchored" data-anchor-id="aiの出力を信頼するという問題">AIの出力を信頼するという問題</h2>
+<p>AIシステムは、本格的な数学的論証や大量のコードを生み出し始めています。数学では、ミレニアム懸賞問題の一つであるナビエ・ストークス方程式の解の存在と滑らかさの問題について、OpenAIがLeanで形式化した証明とともに解決を主張しました。外力を加えた方程式で、滑らかな初期状態から有限時間で解が爆発することを示し、問題を否定的に解決したという主張です。ただしOpenAIは賞金を請求しないとしており、形式的証明と論文の対応について疑問を呈する論文も出ています。また、数学で最も有名な未解決問題とされるリーマン予想についても、Anthropicの数学者Levent AlpögeがAIとともに取り組んで証明を得たと発表しました。こちらは後で見るようにLeanによる検証を受けていますが、論文としての査読はまだこれからです。</p>
+<p>ソフトウェアでも同じことが起きています。JavaScriptランタイムのBunは、もともとZigで書かれていましたが、その大部分がAIモデルによってRustで書き直されました。移植用のブランチには6,502件のコミットが積み重なり、最終的にマージされた差分は100万行を超えました（+1,009,272行）。ピーク時には1分間に58件のコミットが行われたそうです。Bunの作者であるJarred Sumnerは、人手で行えばコードベースを熟知したエンジニア3人でおよそ1年かかったと見積もっています。</p>
+<p>これらを支えているのは<em>AIエージェント</em>、つまり計画を立て、長い推論を実行し、ツールを呼び出し、長時間にわたって自らの作業を改善し続けるシステムです。エージェントは慣れた作業を速くしているだけではありません。そもそもどの作業が実現可能かを変えつつあります。</p>
+<p>そこで、システムの性能が上がるほど切実になる問いが生まれます。<em>それらが生み出したものを、本当に信頼できるのでしょうか。</em></p>
+<p>たとえば、先ほどのナビエ・ストークス方程式の証明は、LaTeXで書かれた約166ページの論文です。それが正しいかどうかを、どう判断すればよいでしょうか。</p>
+<p>AIが生成した数学やコードへの信頼を確立する方法は、本質的に三つしかありません。</p>
+<ol type="1">
+<li><p><strong>人間が数学とコードを検査します。</strong> 専門家が論証を一行ずつ読み、経験豊富なエンジニアがコードをレビューするという従来のやり方です。問題は、この方法がスケールしないことにあります。166ページの証明を丁寧に査読するには数か月かかることもありますが、AIはそうした論文やコードベースを数百、数千と生成できます。ボトルネックは人間の注意力であり、それはAIの出力のペースでは増やせません。</p></li>
+<li><p><strong>テストケースを書きます。</strong> コードについてはテストが自然な手段となり、優れたテストスイートは多くのバグを捕らえます。しかし、テストは役に立つものの保証にはなりません。有限個のテストは入力空間のごく一部を調べるにすぎず、誰も試そうと思わなかった入力では誤っているかもしれません。さらに数学的証明には、テストスイートに直接相当するものがそもそも存在しません。</p></li>
+<li><p><strong>AIに数学とコードを検査させます。</strong> 言語モデルに証明の査読やコードのレビューを頼む方法です。しかしこれでは出発点の問いに戻ってしまいます。証明を書いたAIを信頼できないなら、それを検査したと主張するAIを信頼する根拠も強くはありません。検査する側は、もっともらしいが誤った推論のような、生成する側と同じ失敗の仕方を受け継ぎます。しかもその判定自体が、検証されていない長い出力の一つにすぎません。</p></li>
+</ol>
+<p>まとめると、人間のレビューは注意深い限りでは信頼できますがスケールせず、テストはスケールしますが不完全で、AIによる自己検査はスケールしますが信頼できません。本当に必要なのは、検査に通れば主張が実際に成り立つという意味で<em>信頼でき</em>、かつコストが人間の専門家が読む時間に比例して増えないという意味で<em>スケーラブルな</em>方法です。この両方を目指すアプローチが形式検証です。形式検証では、主張を形式言語で厳密に述べ、小さく信頼されたプログラムが論証のすべてのステップを機械的に検査します。</p>
+</section>
+<section id="形式検証がもたらす保証とaiのワークフロー" class="level2">
+<h2 class="anchored" data-anchor-id="形式検証がもたらす保証とaiのワークフロー">形式検証がもたらす保証とAIのワークフロー</h2>
+<p>形式検証は二つの能力を与えてくれます。一つは<strong>主張を厳密に述べる</strong>能力で、数学の定理であれ、あるコードが満たすべき性質であれ、主張を曖昧さなく書き下せます。もう一つは<strong>証明を構成する</strong>能力で、定理が真であること、あるいはコードが述べられた性質を満たすことの証明を組み立てられます。主張も証明も一種のプログラミング言語で記述され、本記事ではその言語としてLeanを用います。</p>
+<p>重要な利点はその先にあります。形式的言明と形式的証明は、まとめて<em>証明検査器</em>に渡すことができます。証明検査器とは、証明を受理するか棄却するかのどちらかを行うプログラムです。図式的に書けば次のようになります。</p>
+<p><span class="math display">\[
+\text{形式的言明} + \text{形式的証明} \;\longrightarrow\; \text{証明検査器} \;\longrightarrow\; \checkmark \text{ または } \times .
+\]</span></p>
+<p>検査器が受理すれば、その言明が成り立つという数学的な保証が得られます。定理であれば、受理された形式的証明はその定理の正しい証明であることが保証されます。誰かが議論を一行ずつ読む必要はなく、あらゆる場合を網羅するテストも要りません。信頼はもはや証明を精査することには依存せず、その拠り所は検査器と言明そのものに移ります。この両者については後ほど注意深く検討します。</p>
+<section id="数学のためのai" class="level3">
+<h3 class="anchored" data-anchor-id="数学のためのai">数学のためのAI</h3>
+<p>形式検証とAIを組み合わせると、新しい種類の保証を伴うワークフローが可能になります。数学では、まず証明したい定理を形式的言明として書きます。次にこの言明を、教科書や論文、非形式的な証明といった役に立つ資料とともにAIモデルに与えます。モデルが形式的証明の候補を生成したら、それを証明検査器に送ります。下の図は、この一連の流れを示しています。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-diagram-6" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagram-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-diagram-6">flowchart LR
+  D["非形式的資料&lt;br/&gt;(書籍・非形式的証明など)"] --&gt; B
+  A["形式的な命題&lt;br/&gt;(Formal statement)"] --&gt; B["AI model"]
+  B --&gt; C["形式的証明&lt;br/&gt;(Formal proof)"]
+  C --&gt; E["証明チェッカー&lt;br/&gt;(Proof checker)"]
+  E --&gt; F["✓ 受理 / ✗ 拒否"]
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1: 形式的な命題と非形式的資料をAIモデルに与えて形式的証明を生成し、証明チェッカーが受理すればその命題の正しい証明であることが保証される流れ。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>検査器が受理すれば、モデルの証明は形式的言明の正しい証明であることが保証されます。途中でモデルが信頼できない振る舞いをしていたかもしれません。誤った方針で始めたり、補題をハルシネーションで捏造したり、推論に欠陥があったりした可能性もあります。しかし、そのどれも最終的な保証には影響しません。検査器は、出力がどのように生成されたかとは無関係にそれを検証するからです。信頼の負担はモデルから離れ、検査器と、人間が書いたか承認した形式的言明の二つに移ります。</p>
+</section>
+<section id="コードの検証" class="level3">
+<h3 class="anchored" data-anchor-id="コードの検証">コードの検証</h3>
+<p>同じパターンはソフトウェアにも当てはまります。AIモデルがソート関数を書いたとしましょう。コードと併せて、「任意の入力リストに対して、出力はソート済みであり、かつ重複も含めて入力とまったく同じ要素を含む」という形式的な仕様を与え、コードがこの仕様を満たすことの形式的証明をモデルに書かせます。</p>
+<p>このとき証明検査器は、元のコード、仕様、提案された証明の三つを受け取ります。つまりコードと仕様はモデルを経由するだけでなく、検査器に直接届きます。これが重要なのは、検査の対象をモデルがひそかに改変できないからです。検査器が受理すれば、このソート関数に与えられうるあらゆる入力リストに対して性質が成り立つという数学的な保証が得られます。有限個の入力を抽出して試すことしかできないテストスイートには、このような保証は決して与えられません。</p>
+<p>このワークフローはバグの発見にも役立ちます。ある入力に対して関数が誤った出力を返すなら、仕様の妥当な証明は存在しないので、証明の試みは成功しません。失敗した証明の試みは、バグの所在を指し示す手がかりになります。コードへの形式検証の応用はほかにも数多くありますが、本記事では主に数学と、それらすべてが依拠するLeanの基礎に焦点を当てます。</p>
+</section>
+</section>
+<section id="なぜ今なのか形式化コストの急落" class="level2">
+<h2 class="anchored" data-anchor-id="なぜ今なのか形式化コストの急落">なぜ今なのか：形式化コストの急落</h2>
+<p>こうしたワークフローは以前から構想としてはありました。それが今になって現実味を帯びてきたのは、形式化にかかるコストが急激に下がっているからです。</p>
+<section id="数か月から数日へ数千行から数百万行へ" class="level3">
+<h3 class="anchored" data-anchor-id="数か月から数日へ数千行から数百万行へ">数か月から数日へ、数千行から数百万行へ</h3>
+<p>変化の大きさを測る一つの方法は、非常に大規模な形式化の成果がどれほどの速さと規模で生み出されているかを見ることです。画期となった形式化を、おおよその時期の順に、Leanコードのおおよその行数とともに挙げます。行数は桁の感覚をつかむための概数です。</p>
+<ul>
+<li><strong>Liquid Tensor Experiment</strong>（2022年半ば、主に人間）：約90,000行です。およそ18か月にわたる人間の作業から生まれた、現代数学の深い結果を対象とする記念碑的な形式化です。</li>
+<li><strong>多項式フライマン・ルザ予想（PFR）</strong>（2023年末、主に人間）：約20,000行です。組織された人間のチームがおよそ21日で完成させました。大規模な証明開発の進め方を示す例として、後ほど再び取り上げます。</li>
+<li><strong>球充填、CMU/EPFLによる取り組み</strong>（2024〜2026年、主に人間）：約70,000行です。およそ24か月の基礎作業の上に成り立っています。</li>
+<li><strong>球充填、Math, Inc.</strong>（2026年初頭、主にAI）：上の約70,000行の基礎作業を土台に、およそ19日で全体を約200,000行まで拡大しました。</li>
+<li><strong>フェルマーの最終定理、Anthropic</strong>（2026年後半、主にAI）：約11日間の取り組みで約1300万行に達しました。</li>
+</ul>
+<p>並べてみると、二つの傾向が際立ちます。第一に、所要時間が劇的に短くなりました。人間主導の取り組みは月単位で測られますが、AI主導の取り組みは日単位で測られます。第二に、規模が桁違いに拡大しました。約 <span class="math inline">\(10^5\)</span> 行のLiquid Tensor Experimentは人間による並外れた成果でしたが、AI主導の形式化は今やLeanで <span class="math inline">\(10^7\)</span> 行のオーダーに届いています。この成長は漸進的ではなく乗法的なので、対数スケールで捉えるのが自然です。時間軸を一歩進めるごとに、実現可能な規模は足し算ではなく掛け算で増えていきます。</p>
+<p>機械学習の研究者にとっての教訓は、個々の数値がそのまま続くということではありません。形式化のコスト曲線が急激に曲がりつつある、ということです。かつて専任のチームが一年以上かけて取り組んでいた作業が、少人数の監督のもとで数日間稼働するAIシステムの手の届く範囲に入りつつあります。</p>
+</section>
+<section id="aiの主流における形式検証" class="level3">
+<h3 class="anchored" data-anchor-id="aiの主流における形式検証">AIの主流における形式検証</h3>
+<p>この変化は見過ごされていません。形式検証は、論理学やプログラミング言語の専門的な一分野から、AIをめぐる主流の議論の中へと移ってきました。三つの例を挙げます。</p>
+<ul>
+<li>最先端の研究機関は、成果とともに形式的証明を公開するようになりました。たとえばOpenAIは、ナビエ・ストークス方程式に関する結果に400,000行を超えるLeanの形式的証明を添えています。</li>
+<li>Anthropicは、大規模言語モデルによって形式的な<em>ソフトウェア</em>検証がかつてない規模で実現可能になりつつあると公に主張しており、話題を純粋数学からプログラムの正しさへと広げています。</li>
+<li>個々の機械学習研究者も、機械学習のためのLeanについて直接書いています。Sasha RushによるLeanで検証されたトークナイザの取り組みは、具体的な悩みから出発しています。学習時と推論時のフォーマットの不一致は強化学習の実行を気づかないうちに台無しにしかねませんが、チャットメッセージは今もJinjaのようなテンプレート言語で組み立てられることが多いのです。この取り組みでは、Rustで書かれたBPEエンコーダとチャットテンプレートをAeneasでLeanに変換してその正しさを証明し、Leanで検証されたRust製のエージェント向けパイプラインのプロトタイプを作っています。</li>
+</ul>
+<p>Rushは同じシリーズの中で、ある緊張関係をうまく要約しています。長期的には形式検証がLLMで本格的なコードを書くための唯一の現実的な方法かもしれない一方で、現在のツールはまだ扱いにくく、得られる成果物を理解することが人間の能力を超えかねない、という指摘です。</p>
+<p>この緊張関係が、本記事の残りの大部分の枠組みになります。形式検証はAIシステムからの信頼できる出力を約束します。しかしその約束を実現するには、ツールが実際に何を検査し、何を検査せずに残し、どこで人間の判断が依然として欠かせないのかを理解しておく必要があります。</p>
+</section>
+</section>
+<section id="最初のleanの証明ゴールとタクティク" class="level2">
+<h2 class="anchored" data-anchor-id="最初のleanの証明ゴールとタクティク">最初のLeanの証明：ゴールとタクティク</h2>
+<p>Leanを理解する一番の近道は、完全な例を一つ見ることです。ここでは部分集合関係の推移律、すなわち <span class="math inline">\(R \subseteq S\)</span> かつ <span class="math inline">\(S \subseteq T\)</span> ならば <span class="math inline">\(R \subseteq T\)</span> という小さな定理を取り上げます。言明と証明の両方を含む完全なファイル <code>Subset.lean</code> は次のとおりです。</p>
+<pre class="lean"><code>module
+import Mathlib.Data.Set.Defs
+
+theorem foo {N} (R S T : Set N) (hRS : R ⊆ S) (hST : S ⊆ T) : R ⊆ T := by
+  intro x hx
+  exact hST (hRS hx)</code></pre>
+<p>Leanの開発も、他のプログラムと同じくテキストファイルに置かれたソースコードです。<code>import</code> の行は、形式化された数学を集めた大規模なコミュニティライブラリであるMathlibから集合の定義を読み込みます。<code>theorem</code> の行は <code>foo</code> という名前の結果を宣言しており、名前と <code>:=</code> の間にあるものすべてが<em>言明</em>です。</p>
+<ul>
+<li><code>{N}</code> は要素の型 <code>N</code> を導入します。波括弧は暗黙引数を表し、Leanが文脈から推論するので明示的に書く必要はありません。</li>
+<li><code>(R S T : Set N)</code> は、<code>N</code> の要素からなる三つの集合を導入します。</li>
+<li><code>(hRS : R ⊆ S)</code> と <code>(hST : S ⊆ T)</code> は二つの仮定で、証明中で参照できるよう名前が付いています(慣例として仮定の名前は <code>h</code> で始めます)。</li>
+<li>最後の <code>: R ⊆ T</code> が、証明すべき結論です。</li>
+</ul>
+<p>普通の数学として読めば、「任意の型 <span class="math inline">\(N\)</span> と、<span class="math inline">\(N\)</span> の要素からなる任意の集合 <span class="math inline">\(R, S, T\)</span> について、<span class="math inline">\(R \subseteq S\)</span> かつ <span class="math inline">\(S \subseteq T\)</span> ならば <span class="math inline">\(R \subseteq T\)</span>」という主張になります。</p>
+<p><code>:=</code> の後が<em>証明</em>です。キーワード <code>by</code> でLeanはタクティクモードに入り、続くタクティクを実行して、要求された型の対象(ここでは <code>R ⊆ T</code> の証明)を構成します。</p>
+<section id="ゴールとタクティク" class="level3">
+<h3 class="anchored" data-anchor-id="ゴールとタクティク">ゴールとタクティク</h3>
+<p>Leanの対話的な性格は、証明を書いている最中に現れます。VS Codeなどのエディタでは、InfoViewと呼ばれるパネルが現在のカーソル位置の<em>タクティク状態</em>を表示します。<code>by</code> の直後にカーソルを置くと、次のように表示されます。</p>
+<pre class="text"><code>Tactic state
+1 goal
+N : Type u_1
+R S T : Set N
+hRS : R ⊆ S
+hST : S ⊆ T
+⊢ R ⊆ T</code></pre>
+<p>ターンスタイル記号 <code>⊢</code> より上が文脈で、利用可能な対象と仮定が並びます。下が<em>ゴール</em>、つまりこれから証明すべき命題です。最初のゴールは結論 <code>R ⊆ T</code> そのものです。</p>
+<p>タクティクは証明状態を受け取って変換します。仮定を追加したり、ゴールを変えたり、ゴールを閉じたりします。最初のタクティクは <code>intro x hx</code> です。Mathlibでは <span class="math inline">\(R \subseteq T\)</span> は「任意の <span class="math inline">\(x\)</span> について、<span class="math inline">\(x \in R\)</span> ならば <span class="math inline">\(x \in T\)</span>」に展開されます。<code>intro</code> は紙の証明でおなじみの「<span class="math inline">\(x\)</span> を任意の要素とし、<span class="math inline">\(x \in R\)</span> と仮定する」に相当し、任意の要素 <code>x</code> と仮定 <code>hx</code> を導入します。この行の直後では状態は次のようになります。</p>
+<pre class="text"><code>Tactic state
+1 goal
+N : Type u_1
+R S T : Set N
+hRS : R ⊆ S
+hST : S ⊆ T
+x : N
+hx : x ∈ R
+⊢ x ∈ T</code></pre>
+<p>文脈に <code>x : N</code> と <code>hx : x ∈ R</code> が加わり、ゴールは <code>x ∈ T</code> に変わりました。<span class="math inline">\(R\)</span> の任意の要素を固定したので、あとはそれが <span class="math inline">\(T\)</span> に属することを示せばよいわけです。</p>
+<p>二つ目のタクティク <code>exact hST (hRS hx)</code> が証明を完成させます。<code>exact</code> はゴールを直接証明する項を与えてゴールを閉じます。Leanでは、<span class="math inline">\(R \subseteq S\)</span> の証明は、ある要素が <span class="math inline">\(R\)</span> に属するという証明に関数のように適用でき、その要素が <span class="math inline">\(S\)</span> に属するという証明を返します。内側から読むと次のとおりです。</p>
+<ul>
+<li><code>hRS hx</code> は <span class="math inline">\(x \in S\)</span> の証明を与えます。</li>
+<li><code>hST (hRS hx)</code> はそれに <span class="math inline">\(S \subseteq T\)</span> を適用し、<span class="math inline">\(x \in T\)</span> の証明、つまりゴールそのものを与えます。</li>
+</ul>
+<p>これは数学者が紙に書く二行の議論、「<span class="math inline">\(x \in R\)</span> かつ <span class="math inline">\(R \subseteq S\)</span> より <span class="math inline">\(x \in S\)</span>、<span class="math inline">\(S \subseteq T\)</span> より <span class="math inline">\(x \in T\)</span>」と同じものです。内側の <code>hx</code> を編集している間、InfoViewはその位置の期待される型 <code>x ∈ R</code> も表示するので、何を与えればよいかが正確にわかります。</p>
+<p>証明の末尾にカーソルを置くと、InfoViewは「No goals」と表示し、<code>Goals accomplished!</code> というメッセージが出て、エディタの左余白にチェックマークが付きます。ゴールが一つも残っていないので証明は完成しています。もしどこかのステップが誤っていたら(たとえば型の合わない <code>hx</code> に <code>hST</code> を直接適用した場合)、Leanはその位置でエラーを報告します。ユーザーが一歩ずつ書き、各ステップの後にLeanが仮定と残りのゴールを示すこのやり取りこそ、Leanを<em>対話型</em>定理証明支援系たらしめているものです。</p>
+</section>
+</section>
+<section id="証明検査は型検査である" class="level2">
+<h2 class="anchored" data-anchor-id="証明検査は型検査である">証明検査は型検査である</h2>
+<p>Leanは二つの役割を同時に担っています。一つは関数型プログラミング言語としての役割で、Leanのプログラムは他の言語のコードと同じようにコンパイルして実行できます。もう一つは対話型定理証明支援系としての役割で、主張を厳密に述べ、証明を一歩ずつ組み立て、それを検査できます。部分集合の例でゴールと仮定が示していたように、Leanは各段階で残りの証明すべきことを追跡し続けます。</p>
+<p>どちらの役割も、<em>依存型理論</em>というただ一つの基盤の上に成り立っています。この基盤には特に重要な性質が二つあります。</p>
+<p>一つ目は<strong>表現力</strong>です。依存型理論は研究水準の数学を捉えられるほど豊かで、フェルマーの最終定理への取り組みをはじめとする形式化がその経験的な裏付けになっています。実際上、ある数学をLeanで表現できるかどうかがボトルネックになることはまれです。より難しいのは、形式化にどれだけ労力がかかるか、そして形式的言明が意図どおりの内容を述べているかという問いのほうです。</p>
+<p>二つ目は<strong>最小限の信頼されたカーネル</strong>です。証明の正しさについて最終判断を下す構成要素は意図的に小さく作られています。小さいので監査しやすく、信頼しやすく、さらに独立に再実装しやすいため、別々のカーネルで結果を二重に検査することもできます。</p>
+<section id="証明検査のパイプライン" class="level3">
+<h3 class="anchored" data-anchor-id="証明検査のパイプライン">証明検査のパイプライン</h3>
+<p>Leanが「証明を検査する」とき、ソースファイルから判定までの道筋は<a href="https://lean-lang.org/doc/reference/latest/">Leanのドキュメント</a>でパイプラインとして説明されています。下の図はその流れを示しています。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-diagram-22" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagram-22-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-diagram-22">flowchart TD
+  A["Code.lean"] --&gt;|"Parsing"| B["構文木&lt;br/&gt;(Syntax Tree)"]
+  B --&gt;|"Macro Expansion&lt;br/&gt;(繰り返し適用)"| B2["展開済みの構文木&lt;br/&gt;(Expanded Syntax Tree)"]
+  B2 --&gt;|"Elaboration"| C["Core Type Theory"]
+  C --&gt;|"Recursion Elimination"| D["Core Type Theory&lt;br/&gt;(再帰なし)"]
+  C --&gt;|"Compilation"| E["Executable"]
+  D --&gt;|"Kernel Check"| F["✔ / ✖"]
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-22-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;2: Leanのコードがパース・マクロ展開・エラボレーションを経てコア型理論に変換され、カーネルの型検査で証明が検証される流れ。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>まずソースファイルを<strong>構文解析</strong>して構文木を得ます。次に、構文木に含まれるマクロがなくなるまで<strong>マクロ展開</strong>を繰り返します。続く<strong>エラボレーション</strong>で、展開された構文をLeanの<em>コア型理論</em>の項に変換します。使い勝手のよい表層言語が小さく厳密な内部言語へと解決される段階で、ユーザーが書いたタクティク、記法、暗黙引数はここですべて姿を消します。</p>
+<p>コア型理論からは経路が二つに分かれます。一方ではコアの項が実行可能ファイルへ<strong>コンパイル</strong>されます。これはLeanがプログラミング言語として振る舞う場面です。もう一方では<strong>再帰除去</strong>によって一般再帰を含まない等価な形に書き換えられ、その結果を<strong>カーネル</strong>が検査して受理か棄却かを決めます。</p>
+<p>カーネルの役割は限定されています。証明を探索することも、タクティクを解釈することもしません。変換後の項が型理論の規則に従っているか、すなわちすべての項が自ら主張する型を実際に持っているかを検査するだけです。言い換えると、証明検査とは型検査にほかなりません。</p>
+</section>
+<section id="命題即型" class="level3">
+<h3 class="anchored" data-anchor-id="命題即型">命題即型</h3>
+<p>これを可能にしているのが<em>命題即型</em>という考え方です。定理の言明などの命題は型であり、証明はその型に住む項です。カーネルは、提示された証明が言明に対応する型に本当に住んでいるかを検査します。</p>
+<p>普通の定義と定理を並べてみると、その対応がよくわかります。</p>
+<pre class="lean"><code>def hundred                 : Nat       := 100
+
+theorem two_plus_three : 2 + 3 = 5 := Eq.refl 5</code></pre>
+<p>1行目は <code>hundred</code> という値を定義しています。型は自然数 <code>Nat</code> で、項 <code>100</code> はその型に<em>住む</em>要素です。2行目も同じ形をしています。最初のコロンの後ろが型で、<code>:=</code> の後ろが項です。ただし <code>two_plus_three</code> では型が命題、つまり定理の言明そのものになり、項がその証明になっています。数学的主張を型として扱うのは最初は奇妙に感じられるかもしれません。しかし言明が型で証明が項ならば、証明が正しいかを問うことは、与えられた項が与えられた型を持つかを問うことと同じになります。</p>
+</section>
+<section id="の検査" class="level3">
+<h3 class="anchored" data-anchor-id="の検査">2 + 3 = 5 の検査</h3>
+<p><code>Eq.refl</code> は等号の反射律で、任意の <span class="math inline">\(a\)</span> について <code>Eq.refl a</code> は <span class="math inline">\(a = a\)</span> の証明になります。したがって <code>Eq.refl 5</code> は型 <code>5 = 5</code> を持ちます。宣言された型は <code>2 + 3 = 5</code> ですが、カーネルはこの食い違いを計算で埋めます。</p>
+<ol type="1">
+<li><code>Eq.refl 5</code> は型 <span class="math inline">\(5 = 5\)</span> を持ちます。</li>
+<li><span class="math inline">\(2 + 3\)</span> は <span class="math inline">\(5\)</span> に簡約されます。</li>
+<li>したがって <code>Eq.refl 5</code> は型 <span class="math inline">\(2 + 3 = 5\)</span> も持ちます。</li>
+<li>ゆえに <code>Eq.refl 5</code> は <span class="math inline">\(2 + 3 = 5\)</span> の証明として受理されます。</li>
+</ol>
+<p>証明検査が役に立つのは、誤った証明を拒否できる場合に限られます。次のコードでは、同じ言明に別の証明 <code>Eq.refl 4</code> を与えています。</p>
+<pre class="lean"><code>theorem two_plus_three : 2 + 3 = 5 := Eq.refl 5
+
+theorem two_plus_three' : 2 + 3 = 5 := Eq.refl 4</code></pre>
+<p><code>Eq.refl 4</code> の型は <code>4 = 4</code> で、どれだけ簡約しても <code>2 + 3 = 5</code> が <code>4 = 4</code> になることはありません。この項は宣言された型に住まないので、Leanは <code>two_plus_three'</code> にエラーを報告します。ブラウザで動く<a href="https://live.lean-lang.org">Leanのライブエディタ</a>で試すと、1つ目は何も表示されずに受理され、2つ目にはエラーの下線が引かれます。</p>
+</section>
+<section id="規模を拡大しても問いは一つ" class="level3">
+<h3 class="anchored" data-anchor-id="規模を拡大しても問いは一つ">規模を拡大しても問いは一つ</h3>
+<p>この例はごく小さなものですが、本格的な数学でも仕組みは変わりません。形式化された定理は込み入った定義に依存し、証明は部分集合の例のように多数のタクティクで組み立てられるかもしれません。それでもエラボレーションを経れば、すべての証明はコア型理論の項に、すべての言明は型になります。カーネルが答えるのは「この項はこの型に住むか」という一つの問いだけです。この問いに答えるのが人間の読み手ではなく、小さく慎重に設計された型検査器であるからこそ、検査が通ったという事実には確かな重みがあります。</p>
+</section>
+</section>
+<section id="検証された証明の信頼基盤" class="level2">
+<h2 class="anchored" data-anchor-id="検証された証明の信頼基盤">検証された証明の信頼基盤</h2>
+<p>Leanの形式的証明を示され、ある定理が解決された、あるいはあるコードが正しいと宣言されたとします。その主張は実際には何を確立しているのでしょうか。機械検査された証明は、それだけで保証になるわけではありません。証明は常にいくつかの前提の上に成り立っています。それに依拠する人は、その前提が何かを正確に把握しておく必要があります。ここでは論理の基礎から証明される言明まで、前提を一つずつ見ていきます。</p>
+<section id="論理と標準的な公理" class="level3">
+<h3 class="anchored" data-anchor-id="論理と標準的な公理">論理と標準的な公理</h3>
+<p>まず信頼しなければならないのは、Leanの土台にある型理論そのものが<em>健全</em>であること、つまり偽の命題を導出できないことです。証明検査を型検査に帰着させても、論理の基本原理が矛盾していれば意味がありません。たとえばすべての項 <span class="math inline">\(a\)</span> は反射律により</p>
+<p><span class="math display">\[
+a = a
+\]</span></p>
+<p>を満たします。先ほど <code>Eq.refl</code> でゴールを閉じたのも、この規則です。こうした規則が矛盾していれば、それらから組み立てた証明はすべて無価値になります。</p>
+<p>コアの論理に加えて、Leanの証明は数学で広く使われる標準的な公理を最大三つまで利用できます。</p>
+<ul>
+<li><strong>選択公理</strong></li>
+<li><strong>命題外延性</strong>：論理的に同値な命題は等しいとする公理です。</li>
+<li><strong>商の健全性</strong>：同値関係で結ばれた要素は、対応する商型で等しくなるとする公理です。</li>
+</ul>
+<p>コアの論理とこれら三つの公理は、合わせて数学の基礎として広く受け入れられています。Leanを道具として使う立場からすれば、ここは信頼が最も崩れやすい箇所ではありません。長年の経験から妥当な土台だとわかっており、実際のリスクは別のところにあります。</p>
+</section>
+<section id="言明は意図した内容を表しているか" class="level3">
+<h3 class="anchored" data-anchor-id="言明は意図した内容を表しているか">言明は意図した内容を表しているか</h3>
+<p>最も注意を払うべき前提は、形式的言明が意図した主張を本当に表現していることです。典型的には、論文にLaTeXで書かれたような非形式的言明から出発し、それに対応するLeanの言明を作ります。カーネルは、証明がそのLeanの言明を確立しているかを忠実に検査します。しかし、その言明が元の非形式的言明と一致しているかを知る手段は持っていません。</p>
+<p>次のコードは、あえて馬鹿げた例として示すものです。</p>
+<pre class="lean"><code>def two := 1
+def four := 2
+
+theorem two_plus_two_equals_four : two + two = four :=
+  Eq.refl four</code></pre>
+<p>定理だけを読むと、2足す2は4だと述べているように見えます。名前も式 <code>two + two = four</code> もそう示唆しています。ところが上の定義では <code>two</code> が <code>1</code>、<code>four</code> が <code>2</code> です。言明を展開すると <span class="math inline">\(1 + 1 = 2\)</span> になり、<code>Eq.refl four</code> が実際に確立しているのはこちらです。Leanがこの証明を受理するのは正しい振る舞いです。それでも、定理の意味は名前や表面上の構文が主張する内容とは異なります。</p>
+<p>現実の事例はこれよりずっと巧妙ですが、教訓は同じです。証明を書いたのが人間でもAIでも、人間が言明<em>および</em>それが依存するすべての定義を確認しなければなりません。局所的に定義されたものも、インポートしたものも対象です。定義は言明の意味を気づかれないうちに変えてしまう可能性があるからです。この人間による検証は、証明検査器に任せることができません。AIの出力を評価する人にとって、これは最も重要な論点の一つです。</p>
+</section>
+<section id="証明は承認済みの言明を証明しているか" class="level3">
+<h3 class="anchored" data-anchor-id="証明は承認済みの言明を証明しているか">証明は承認済みの言明を証明しているか</h3>
+<p>人間が言明を監査し、意図した主張を捉えていると合意できたとします。AIが関与する場合には、さらに別の失敗が起こりえます。承認済みの言明の証明を求められたAIが、その言明をひそかに改変してしまうことがあるのです。たとえばインポートを追加し、その中で記法の一部を再定義するかもしれません。上の例で <code>two</code> と <code>four</code> を定義したのと同じ要領です。こうなると、ファイルは承認済みの定理を含んでいるように見えても、中の記号はすでに別の意味を持っています。</p>
+<p>これを防ぐツールが <strong>Comparator</strong> です。Lean v4.35.0以降は標準のツールチェーンに含まれ、<code>lake comparator</code> コマンドとして実行できます。信頼できる言明と、提案された言明およびその証明を受け取り、二つの言明がまったく同じ内容を述べているかを検査します。AIが証明を生成する場面では、このような検査は欠かせません。</p>
+</section>
+<section id="実装の健全性" class="level3">
+<h3 class="anchored" data-anchor-id="実装の健全性">実装の健全性</h3>
+<p>ここまでをまとめると、Leanの証明を信頼するために必要な事項は次のとおりです。</p>
+<ol type="1">
+<li>基盤となる論理が健全であること</li>
+<li>使われる公理が高々三つの標準的な公理であること</li>
+<li>形式的言明が意図した主張を表していること（人間による検証が必要です）</li>
+<li>証明がレビュー済みの言明を確立していること（Comparatorで検査できます）</li>
+<li>Leanのカーネルやランタイムの健全性バグが、この証明に影響していないこと</li>
+</ol>
+<p>最後の項目は、三つ目とは性質が異なります。<code>two</code> と <code>four</code> の例では、証明に誤りはなく、問題はもっぱら言明の側にありました。これに対して健全性バグは、<code>False</code> の証明をシステムに受理させてしまう欠陥です。<code>False</code> が証明可能になれば、あらゆる命題が証明可能になります。したがって、そのようなバグが一つでもあれば、システムが提供するすべての保証が崩れます。論理が紙の上で健全だと信頼するだけでは足りません。その<em>実装</em>、つまり型検査を行うカーネルと、カーネルが依存するコンパイラやランタイムも信頼基盤に含まれます。これらはかなりの規模のコードであり、コードにはバグが含まれえます。</p>
+</section>
+</section>
+<section id="独立カーネルと信頼の三つのレベル" class="level2">
+<h2 class="anchored" data-anchor-id="独立カーネルと信頼の三つのレベル">独立カーネルと信頼の三つのレベル</h2>
+<p>健全性バグへの現代的な対応は冗長化です。単一のカーネルに頼らず、独立に実装された複数のカーネルで証明を再検査します。この仕組みは現在では標準のツールチェーンに組み込まれています。Comparatorを実行する <code>lake comparator</code> と、プロジェクトをエクスポートしてカーネルで再検査する <code>lake check</code> は、どちらも <code>--paranoid</code> フラグを受け付けます。これを指定すると、証明はLean自身のカーネルに加えて複数の外部検査器でも検査されます。</p>
+<p>この手法の強さは、いくつかの種類の独立性に支えられています。まず実装の独立性があります。別々に書かれたカーネルが同じバグを共有する可能性は低いので、一つのカーネルの欠陥が他のカーネルでも再現される可能性も低くなります。次に言語とランタイムの独立性です。異なるプログラミング言語で書かれたカーネルを使えば、特定のコンパイラやランタイムへの依存が取り除かれます。さらに基礎の独立性もあります。カーネルの中には自身の振る舞いについての証明を伴うものがあり、そのカーネルが証明を受理するときは常に、対応する言明が集合論というまったく別の論理的基礎においてモデルまたは証明をもつことを示せます。これらの検査をすべて通過した証明が誤って受理されるには、互いに無関係な実装、言語、基礎のすべてで失敗が同時に起こらなければなりません。</p>
+<section id="実際に見つかった健全性バグ" class="level3">
+<h3 class="anchored" data-anchor-id="実際に見つかった健全性バグ">実際に見つかった健全性バグ</h3>
+<p>こうした予防策は仮定の話ではありません。OpenAIのDaniel SelsamとLeanのFocused Research Organizationとの共同作業で、OpenAIの強力な社内モデルが公式のLeanカーネルとランタイムの健全性上の問題を探すよう指示されました。作業は7月30日から8月20日まで続き、AIがこれ以上の問題を見つけられないと報告した時点で終了しました。モデルは本物の健全性バグとランタイムのバグを発見し、Leanの作者Leonardo de Mouraがそれらを<a href="https://leodemoura.github.io/blog/2026-8-24-postmortem-for-the-kernel-soundness-bug-hunt/">公開のポストモーテム</a>にまとめています。</p>
+<p>バグはその後修正されましたが、この出来事は外部検査器の重要性を浮き彫りにし、<code>--paranoid</code> オプションはこれを直接の契機として開発されました。十分に強力な探索プロセスは単一の実装の隙を見つけ出しうるので、カーネルも信頼基盤の一部として扱う必要があります。</p>
+</section>
+<section id="信頼の三つのレベル" class="level3">
+<h3 class="anchored" data-anchor-id="信頼の三つのレベル">信頼の三つのレベル</h3>
+<p>ここまでの懸念は、実際には段階的なワークフローで扱われます。段階が上がるごとに手間は増えますが、疑念の源が一つずつ取り除かれていきます。</p>
+<p><strong>レベル1は、青いチェックマークと <code>#print axioms</code> です。</strong> 一人で作業しているときの日常的な合図は、Leanがファイルを受理した時点でエディタが表示する青いチェックマークです。ただし証明の信頼性は、それが依拠する公理の信頼性を超えません。<code>#print axioms</code> はある定理が依存するすべての公理を列挙するので、標準の三つの公理以外への依存があれば警告の兆候になります。言語モデルは難しいゴールを自明にしてしまう余分な公理を実際に持ち込むことがあるため、AIが生成した証明では特に重要な検査です。</p>
+<p><strong>レベル2は、<code>lean4checker</code> です。</strong> エディタでの検査は通常のLeanプロセス内で行われ、エラボレーションやタクティク、プロジェクト内のメタプログラムがカーネルと同じ環境を共有しています。<code>lean4checker</code> はコンパイル済みの <code>.olean</code> ファイルに対してカーネルを再実行し、各宣言をエラボレーション中の出来事とは無関係に再検査します。ビルド中に何らかのツールが環境に干渉したというだけで証明が通ってしまうことはありません。</p>
+<p><strong>レベル3は、サンドボックス内で複数の独立カーネルを用いるComparatorです。</strong> Comparatorは実際に証明された定理が当初指定された言明そのものであることを確かめるので、言明がひそかに弱められることはありません。処理全体はサンドボックス内で実行され、信頼できないコードが検査環境に影響を与えることもできません。そのうえで証明は、標準カーネルに加えて <code>con-leche</code>、<code>con-ron</code>、<code>lean4lean</code>、<code>nanoda</code> という別々に実装されたカーネルで検査されます。</p>
+<p>レベル3を通過した証明が誤りであるためには、人間のレビュアーが見落とす形で言明が誤って指定されているか、すべての独立カーネルが同じ不正な証明を受理するかのどちらかが必要です。前者は言明の人間による監査で対処し、後者は別々に開発されたことから可能性が非常に低くなります。カーネルの多様性は今も拡大しています。Lean Kernel Arenaは代替カーネルを開発し互いにベンチマークで比較する公開の場で、さらに別の言語での新しいカーネルや、カーネル実装そのものの性質を証明する試みが進んでいます。カーネルが増えるにつれ、レベル3で残る信頼はさらに小さくなっていきます。</p>
+</section>
+</section>
+<section id="事例リーマン予想の認証とreuf2f" class="level2">
+<h2 class="anchored" data-anchor-id="事例リーマン予想の認証とreuf2f">事例：リーマン予想の認証とReuF2F</h2>
+<section id="リーマン予想の形式的証明を1日で認証する" class="level3">
+<h3 class="anchored" data-anchor-id="リーマン予想の形式的証明を1日で認証する">リーマン予想の形式的証明を1日で認証する</h3>
+<p>Lean FROとMathlib Initiativeによる<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">共同声明</a>は、重要な結果を信頼に足る形で認証するとはどういうことかを示しています。研究者Levent Alpögeは、約1700万行からなるLeanライブラリとしてリーマン予想の証明を公開しました。これほどの規模を一行ずつ読める人間はいません。それでもLeanとMathlibのコミュニティは、1日のうちに言明と証明の両方が正しいことに「完全な確信」を表明しました。その確信はコードを読むことからではなく、<a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/">あらかじめ提案されていた四つの基準</a>を検査することから生まれます。</p>
+<ol type="1">
+<li><strong>言明の正しさ</strong>：問題となる定理は証明の作者が述べたものではなく、Mathlib自身の定義である <code>RiemannHypothesis</code> です。この定義はLeanと数論の専門家がすでに精査しており、証明を生成した人物やシステムは言明の書き方に一切関与していません。</li>
+<li><strong>ライブラリのコンパイル</strong>：互いに独立した数十の主体がコードベースをビルドし、エラーなくコンパイルできたことを報告します。彼らは同一の生の証明エクスポートファイルも再現するので、後で検査される成果物は特定の個人のビルド環境に依存しません。</li>
+<li><strong>正しい言明が証明されていること</strong>：リーマン予想の言明だけを切り出し、Mathlibのみをインポートする別ファイルを用意します。そのうえでComparatorと <code>con-leche -compare</code> という独立した二つのツールが、この参照用の言明と実際に証明された定理が同一であることを確認します。1700万行のどこかに埋もれた再定義で、弱められた主張をひそかに示す証明はここで防がれます。</li>
+<li><strong>証明の妥当性</strong>：エクスポートされた証明は、Leanの公式カーネル、<code>con-leche</code> と <code>con-ron</code>、さらに第三者が別の言語で書いた検査器によって検査されます。<code>con-leche</code> と <code>con-ron</code> には、集合論に相対的に誤った証明を受理しえないことの形式的証明が付いています。検査の詳細は<a href="https://math.mit.edu/~drew/grh/">こちらの概要</a>にまとめられています。</li>
+</ol>
+<p>もう一つ重要なのは、これらの検査がすべてLeanのソースではなく、証明の不活性エクスポートに対して実行される点です。Leanのコードはエラボレーション中に任意のプログラムを実行できるので、悪意ある開発は原理的には自らが検査される環境を改ざんできます。証明項を先にエクスポートしてそれを検査すれば、検証をそうしたコードの手の届かない場所に置けます。</p>
+<p>それでも信頼しなければならないことは残ります。Mathlibの定義がリーマン予想を忠実に捉えていること、そして独立した検査器のうち少なくとも一つが健全であることです。ただし、これらの仮定は小さく公開されており、多くの人に吟味されています。どれも1700万行を誰かが読むことを必要としません。なお、ここで認証されたのはLeanの言明と証明の正しさです。人間が読める形の論文としての査読は、これとは別にまだこれからです。</p>
+</section>
+<section id="reuf2f未解決問題によるエージェントのベンチマーク" class="level3">
+<h3 class="anchored" data-anchor-id="reuf2f未解決問題によるエージェントのベンチマーク">ReuF2F：未解決問題によるエージェントのベンチマーク</h3>
+<p>証明者がAIエージェントでも同じ安全策が当てはまりますが、その場合は自動的かつ大規模に適用する必要があります。ReuF2Fは、学部生の研究から生まれた244の未解決予想をLeanで形式化し、コーディングエージェントが形式的言明から形式的証明へと解決できるかを問うベンチマークです。下の図はその評価パイプラインを示しています。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-diagram-35" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagram-35-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-diagram-35">flowchart LR
+  A["REU Paper&lt;br/&gt;Lean Workspace"] --&gt; B["Coding Agent"]
+  B --&gt; C["Generated Patch&lt;br/&gt;Lemmas.lean など"]
+  C --&gt; D
+  subgraph D["Comparator"]
+    P["proof 方向&lt;br/&gt;Lean・nanoda で検証"]
+    R["refutation 方向&lt;br/&gt;Lean・nanoda で検証"]
+  end
+  P --&gt; H["Resolved: どちらの方向でも受理"]
+  R --&gt; H
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-35-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;3: ReuF2F では、コーディングエージェントが生成したパッチを Comparator が Lean と nanoda の両カーネルで証明・反証の各方向について検証し、どちらかが通れば解決とみなす。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>エージェントは問題ファイルとプロジェクト設定、ビルド済みの依存関係を含むワークスペースを受け取り、パッチを生成します。パッチは問題ファイルを変更しても、<code>Lemmas.lean</code> のような補助ファイルを追加しても構いません。パッチを当てたワークスペースはComparatorに渡され、証明された定理が元の言明とちょうど一致するかが検査されます。さらに証明はLeanのカーネルと独立カーネルnanodaの両方で検査され、両方が受理した場合にのみ有効とされます。問題は真に未解決なので、エージェントは定理を証明しても、その完全な否定を証明しても構いません。どちらの方向でも受理されれば解決とみなされます。</p>
+<p>この設計は信頼の分析から直接導かれています。ベンチマークの証明者は、近道を見つけるあらゆる動機をもつ最適化システムです。言明の変更とカーネルバグの悪用は、まさにそのようなシステムが見つけうる近道です。前者はComparatorが塞ぎ、後者は独立に実装された第二のカーネルが防ぎます。nanodaは代替カーネルがまだ発展途上だった時期に選ばれたもので、今後カーネルが成熟すれば追加でき、結果への信頼をさらに高められます。</p>
+</section>
+</section>
+<section id="形式的証明の構造タクティクとライブラリ" class="level2">
+<h2 class="anchored" data-anchor-id="形式的証明の構造タクティクとライブラリ">形式的証明の構造：タクティクとライブラリ</h2>
+<p>部分集合の推移律は数ステップで片付きましたが、もう少し手応えのある例を見てみましょう。下のコードは、<span class="math inline">\(\sqrt{2}\)</span> の無理性の古典的な証明で使われる補助補題、すなわち「<span class="math inline">\(m\)</span> と <span class="math inline">\(n\)</span> が互いに素な自然数ならば <span class="math inline">\(m^2 \neq 2n^2\)</span>」を証明しています。</p>
+<pre class="lean"><code>theorem sqrt2_irrational_aux {m n : ℕ}
+    (hcop : m.Coprime n) : m ^ 2 ≠ 2 * n ^ 2 := by
+  intro h_eq
+  have hm2 : 2 ∣ m ^ 2 := by
+    rw [h_eq]
+    exact dvd_mul_of_dvd_left (dvd_refl 2) (n ^ 2)
+  have hm : 2 ∣ m := by
+    exact even_of_even_sqr hm2
+  obtain ⟨k, hk⟩ := hm
+  have hn2 : 2 ∣ n ^ 2 := by
+    rw [hk] at h_eq
+    ring_nf at h_eq
+    omega
+  have hn : 2 ∣ n := by
+    exact even_of_even_sqr hn2
+  exact coprime_not_even_even hcop ⟨k, hk⟩ hn</code></pre>
+<p>この証明は、紙と鉛筆でおなじみの議論にほぼそのまま沿っています。<span class="math inline">\(\neq\)</span> は「等しいならば偽」と定義されているので、まず <span class="math inline">\(m^2 = 2n^2\)</span> を仮定し（<code>h_eq</code>）、矛盾を目指します。この等式から <span class="math inline">\(2\)</span> は <span class="math inline">\(m^2\)</span> を割り切り、したがって <span class="math inline">\(m\)</span> を割り切ります。<span class="math inline">\(m = 2k\)</span> と書いて代入すると <span class="math inline">\(4k^2 = 2n^2\)</span> となり、<span class="math inline">\(2\)</span> は <span class="math inline">\(n^2\)</span> を、ゆえに <span class="math inline">\(n\)</span> を割り切ります。すると <span class="math inline">\(2\)</span> が <span class="math inline">\(m\)</span> と <span class="math inline">\(n\)</span> の公約数になり、互いに素という仮定に矛盾します。</p>
+<section id="タクティクの三つの系統" class="level3">
+<h3 class="anchored" data-anchor-id="タクティクの三つの系統">タクティクの三つの系統</h3>
+<p>各ステップがどんな種類の仕事をしているかに注目すると、タクティクは大きく三つの系統に分かれることがわかります。</p>
+<ul>
+<li><strong>議論を構造化する</strong>：<code>intro</code>、<code>have</code>、<code>obtain</code> は、それ自体では実質的な内容を証明せずに証明の骨組みを作ります。<code>intro h_eq</code> は仮定 <span class="math inline">\(m^2 = 2n^2\)</span> を文脈に移します。各 <code>have</code> は中間的な主張（<code>hm2</code>、<code>hm</code>、<code>hn2</code>、<code>hn</code>）を宣言して部分証明を始めるもので、非形式的証明の「まず〜を示す」に当たります。<code>obtain ⟨k, hk⟩ := hm</code> は <span class="math inline">\(2 \mid m\)</span> を証拠 <span class="math inline">\(k\)</span> と等式 <span class="math inline">\(m = 2k\)</span> に分解し、以降で名前で参照できるようにします。</li>
+<li><strong>既存の事実を用いる</strong>：<code>rw [h_eq]</code> は仮定を使ってゴール <span class="math inline">\(2 \mid m^2\)</span> を <span class="math inline">\(2 \mid 2n^2\)</span> に書き換え、<code>rw [hk] at h_eq</code> は仮定のほうに <span class="math inline">\(m = 2k\)</span> を代入します。<code>exact</code> はちょうど正しい型をもつ項を与えてゴールを閉じます。その項は、すでに証明された補題から組み立てられています。</li>
+<li><strong>ドメイン固有の自動化</strong>：<code>ring_nf</code> や <code>omega</code> は、特定の分野向けの決定手続きや正規化手続きです。代入後の <span class="math inline">\((2k)^2 = 2n^2\)</span> を <code>ring_nf</code> が可換環の正規形に整えて平方を展開すると、ゴール <span class="math inline">\(2 \mid n^2\)</span> は（<span class="math inline">\(k^2\)</span> と <span class="math inline">\(n^2\)</span> を不透明な量とみなした）線形算術から従い、<code>omega</code> が自動で片付けます。代数計算を逐一書き下す必要はありません。</li>
+</ul>
+<p>構造化のタクティクが議論の骨格を担い、事実を用いるタクティクが議論を既存の結果に結びつけ、自動化のタクティクが分野内の機械的な推論を引き受けます。実際のLeanの開発が大規模になる理由の多くは二つ目の系統にあります。補題を引用する <code>exact</code> や <code>rw</code> は、その補題がどこかで言明され証明されていることに依存しているからです。</p>
+</section>
+<section id="名前はどこから来るのか" class="level3">
+<h3 class="anchored" data-anchor-id="名前はどこから来るのか">名前はどこから来るのか</h3>
+<p>このコードに現れる名前は、三つの出所から来ています。</p>
+<ul>
+<li><strong>外部ライブラリの定義</strong>：仮定の <code>m.Coprime n</code> はこのファイルでは定義されていません。定理の言明は、外部ライブラリにあるこの定義が期待どおりの意味をもつことに依存しています。</li>
+<li><strong>外部ライブラリの補題</strong>：<code>dvd_refl</code>（任意の数は自分自身を割り切る）や <code>dvd_mul_of_dvd_left</code>（<span class="math inline">\(a \mid b\)</span> ならば <span class="math inline">\(a \mid b \cdot c\)</span>）は一般的な結果で、証明はそれを適用するだけです。</li>
+<li><strong>プロジェクトの補助補題</strong>：<code>even_of_even_sqr</code>（<span class="math inline">\(2 \mid x^2\)</span> ならば <span class="math inline">\(2 \mid x\)</span>）と <code>coprime_not_even_even</code>（互いに素な数が両方偶数になることはない）は、プロジェクト自身の一部として書かれています。<code>even_of_even_sqr</code> が <span class="math inline">\(m\)</span> と <span class="math inline">\(n\)</span> に一度ずつ使われているように、補助補題は通常のコードの補助関数と同じ役割を果たします。</li>
+</ul>
+<p>これを抽象化すると、形式化は三層で組織されていることがわかります。下の図は、外部ライブラリとプロジェクト固有の定義・定理の両方の上に、定理の言明と証明が築かれる関係を示しています。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-diagram-39" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagram-39-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-diagram-39">flowchart TD
+  L["外部ライブラリ（例: Mathlib）&lt;br/&gt;定義と定理"]
+  P["プロジェクト&lt;br/&gt;定義と定理"]
+  T["定理文&lt;br/&gt;証明"]
+  L --&gt; P
+  P --&gt; T
+  L --&gt; T
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-39-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;4: 外部ライブラリとプロジェクト固有の定義・定理の両方の上に、定理文と証明が構築される関係。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>外部ライブラリは再利用可能な定義と定理を提供し、プロジェクトはライブラリにない部分を埋め、言明（ソフトウェアなら仕様）と証明は両方の層を利用します。ソフトウェア検証でも、データ構造やアルゴリズム、言語の意味論のライブラリがあれば毎回ゼロから始めずに済みます。ライブラリのカバー範囲が広いほどプロジェクトが自前で用意すべきものは減るので、これは形式化のコストを左右する主要因です。信頼の観点でも重要です。形式的言明の意味は、それが使う定義の意味を超えません。広く使われ十分にレビューされたライブラリの定義は、新しく書かれたプロジェクトの定義より微妙な食い違いを隠している可能性が低く、後者こそ注意深く精査すべきものです。</p>
+</section>
+<section id="mathlibとai生成ライブラリ" class="level3">
+<h3 class="anchored" data-anchor-id="mathlibとai生成ライブラリ">MathlibとAI生成ライブラリ</h3>
+<p>Leanで支配的な外部ライブラリは <strong>Mathlib</strong> です。主に人間が書き、人間のレビュアーが入念に審査しており、本格的な形式化のほぼすべてで使われています。2026年11月下旬の時点で、約29.7万個（296,856）の定理と約14.2万個（142,199）の定義を含み、772人が貢献しています。</p>
+<p>一方、作成もレビューもAIエージェントが行うライブラリという新しい発想もあります。代表例の <strong>Tau Ceti</strong> は、Mathlibの上に構築され数学のあらゆる分野を目指す、AIが執筆するオープンなライブラリです。人間は対象範囲やロードマップ、システム設計を担い、エージェントが形式化を書いて公開された基準でレビューします。規模は2026年11月26日時点で533,116個の定理と87,338個の定義、約1090万行のLeanコードに及び、定理数ではすでにMathlibを上回ります。その後も急速に増え続けています。</p>
+<p>ただし、この比較は慎重に読む必要があります。Tau Cetiの証明はLeanのカーネルで検査されているので、その言明に対しては正しいものです。しかし、言明や定義が数学者の望む意味をもつかはAIのレビューに委ねられています。AI生成ライブラリの上にプロジェクトを築くなら、そこから取り込む定義は、人間が監査すべき信頼基盤の一部になります。これは先に見た、言明と定義に関する懸念とまったく同じものです。</p>
+</section>
+</section>
+<section id="大規模な開発とブループリントpfr予想" class="level2">
+<h2 class="anchored" data-anchor-id="大規模な開発とブループリントpfr予想">大規模な開発とブループリント：PFR予想</h2>
+<p>PFR予想（マートン予想とも呼ばれます）は、Gowers、Green、Manners、Taoによって証明されました。論文が公開されて間もなく、この結果はLeanで形式化されています。ただし、論文を一行ずつ翻訳したわけではありません。最初に作られたのは<strong>ブループリント</strong>です。これは論文の議論を個々の定義と補題に分解したもので、各要素はそれ単独で言明し証明できる程度に小さく切り分けられています。</p>
+<section id="依存グラフとしてのブループリント" class="level3">
+<h3 class="anchored" data-anchor-id="依存グラフとしてのブループリント">依存グラフとしてのブループリント</h3>
+<p>ブループリントは、二種類のノードをもつ有向グラフとして描くのが自然です。</p>
+<ul>
+<li><strong>定義</strong>（慣例では長方形）：議論に必要な新しい数学的対象を導入します。確率変数のエントロピーや確率変数間の距離のように、汎用ライブラリに用意されていないかもしれない概念がこれにあたります。</li>
+<li><strong>補題と定理</strong>（慣例では楕円）：証明すべき主張を表します。</li>
+</ul>
+<p><span class="math inline">\(A\)</span> から <span class="math inline">\(B\)</span> への辺は、<span class="math inline">\(B\)</span> が <span class="math inline">\(A\)</span> を用いることを意味します。<span class="math inline">\(B\)</span> の言明が定義 <span class="math inline">\(A\)</span> に言及している場合や、<span class="math inline">\(B\)</span> の証明が補題 <span class="math inline">\(A\)</span> を呼び出している場合です。葉から終点へ辺をたどると、基本概念から補助的な結果を経て主定理に至る論文の論理の流れを追えます。</p>
+<p>グラフのノードのほぼすべては、先に述べた意味でのプロジェクト固有の定義や補題です。汎用ライブラリに属すべきだから存在するのではなく、この議論が必要とするから存在しています。グラフ全体の下にはMathlibがあり、群、有限集合、実数、濃度といった標準的な背景知識を提供しています。プロジェクト独自のノードは互いに依存し、Mathlibにも依存しています。これらが合わさって一つの大きなグラフになり、Leanのカーネルは最終的にこのグラフ全体を検査します。</p>
+</section>
+<section id="最終的な言明" class="level3">
+<h3 class="anchored" data-anchor-id="最終的な言明">最終的な言明</h3>
+<p>ブループリントの終点には、プロジェクト全体がそれを示すために存在している唯一のノード、つまり予想の形式的言明があります。</p>
+<pre class="lean"><code>theorem PFR_conjecture
+    {G : Type u_1} [AddCommGroup G] [ElementaryAddCommGroup G 2]
+    [Fintype G] [DecidableEq G] {A : Set G} {K : ℝ}
+    (h₀A : Set.Nonempty A)
+    (hA : ↑(Nat.card ↑(A + A)) ≤ K * ↑(Nat.card ↑A)) :
+  ∃ H c,
+   ↑(Nat.card ↑c) ≤ 2 * K ^ 12 ∧
+   Nat.card ↥H ≤ Nat.card ↑A ∧ A ⊆ c + ↑H</code></pre>
+<p>仮定を非形式的に読むと次のようになります。<span class="math inline">\(G\)</span> はすべての元の位数が <span class="math inline">\(2\)</span> を割り切る有限アーベル群（<span class="math inline">\(\mathbb{F}_2\)</span> 上の有限ベクトル空間）です。<span class="math inline">\(A \subseteq G\)</span> は空でなく、小さな倍加をもちます。</p>
+<p><span class="math display">\[
+|A + A| \le K \, |A|
+\]</span></p>
+<p>結論は、次を満たす部分群 <span class="math inline">\(H\)</span> と平行移動の集合 <span class="math inline">\(c\)</span> が存在するという主張です。</p>
+<p><span class="math display">\[
+|c| \le 2K^{12}, \qquad |H| \le |A|, \qquad A \subseteq c + H
+\]</span></p>
+<p>言葉で言えば、小さな倍加をもつ集合は、その集合より大きくない部分群の剰余類のうち <span class="math inline">\(K\)</span> について多項式個のもので覆える、ということです。上向き矢印 <span class="math inline">\(\uparrow\)</span> は型強制で、たとえば自然数の濃度 <code>Nat.card</code> を <span class="math inline">\(\mathbb{R}\)</span> にキャストして <span class="math inline">\(K\)</span> と比較できるようにしています。</p>
+<p>この言明が短く、Mathlibに既にある概念しか使っていない点に注目してください。これは偶然ではなく、信頼の観点で重要な意味をもちます。形式化を確認する人は、最終的な言明が意図どおりのことを述べているかを確かめなければなりません。確立されたライブラリの定義から組み立てられた言明は、プロジェクト固有の新しい定義から組み立てられた言明よりはるかに監査しやすくなります。一方、証明は長く、ブループリント中の補助的な定義と補題をすべて組み合わせたものです。それでもカーネルを信頼する読者は、その仕組みを一つも点検する必要がありません。</p>
+</section>
+<section id="ai主導の開発が大規模化する理由" class="level3">
+<h3 class="anchored" data-anchor-id="ai主導の開発が大規模化する理由">AI主導の開発が大規模化する理由</h3>
+<p>PFRの形式化は人間主導で、それでもかなりの規模でした。AIシステムが生成する形式化はこれよりはるかに大きくなることが多く、ファイル数、定義数、補題数で桁違いになることもあります。主な理由は、研究上の議論が必要とするものと背景ライブラリが提供するものとの隔たりです。目標の定理を言明するための定義や、それを証明するための補題がMathlibに欠けていれば、システムはその素材を自ら作るしかありません。最先端の数学に大規模に取り組むエージェントでは、欠けた背景知識の分量が論文本体の議論を容易に上回ります。</p>
+<p>ここから実践上の帰結が二つ導かれます。第一に、大規模な開発は依存グラフとして捉えるのが適しています。監査するときは、まず最終的な言明を見つけ、それが依拠する定義を特定し、その上流はLeanが検査する証明の仕組みとして扱えば十分です。第二に、言明が依存する新しい定義が多いほど、人間による精査も多く必要になります。新しい定義の一つひとつが、形式的な意味と意図した数学とが食い違いうる箇所だからです。この点は、後でコーディングエージェントが生成した定義を監査する場面で具体的に取り上げます。</p>
+</section>
+</section>
+<section id="証明の自動化タクティクllmエージェント" class="level2">
+<h2 class="anchored" data-anchor-id="証明の自動化タクティクllmエージェント">証明の自動化：タクティク、LLM、エージェント</h2>
+<p>ここまでで、形式的証明がタクティクから組み立てられ、大きな開発が定義と補題の依存グラフとして組織されることを見てきました。そこから自然に出てくる実践的な問いは、人間がすべての証明を手で書かずに済むよう、証明をどう自動化するかです。</p>
+<section id="自動化の三つのレベル" class="level3">
+<h3 class="anchored" data-anchor-id="自動化の三つのレベル">自動化の三つのレベル</h3>
+<p>利用できるツールは、引き受ける作業の粒度で整理すると見通しがよくなります。</p>
+<ul>
+<li><strong>ドメイン固有タクティク（一つの証明未満）</strong>：単一の証明の内部で、算術、代数的簡約、既知の事実の組み合わせといった特定の種類のゴールやサブゴールを閉じます。自明でない定理全体を単独で片付けることは期待されていません。</li>
+<li><strong>LLMによる証明自動化（一つの証明）</strong>：言語モデルに現在の証明状態を与え、ゴールの完全な証明を生成させます。出力は他の証明と同じく Lean が検査します。</li>
+<li><strong>エージェント（証明、定義、その他）</strong>：ワークスペース全体にわたって作業し、複数の証明、補助補題、定義や言明まで書くことができます。</li>
+</ul>
+<p>これらは競合するものではなく、それぞれが一つ下のレベルの上に築かれています。証明を書く言語モデルは定型的なステップをタクティクに任せられますし、エージェントはタクティクと単一証明の生成の両方を活用できます。</p>
+</section>
+<section id="明示的な証明と-grind" class="level3">
+<h3 class="anchored" data-anchor-id="明示的な証明と-grind">明示的な証明と <code>grind</code></h3>
+<p>タクティクに何ができるかを、小さな数論的事実で確かめてみます。すべての自然数 <span class="math inline">\(n\)</span> と <span class="math inline">\(0 &lt; k \le n\)</span> を満たすすべての <span class="math inline">\(k\)</span> について、<span class="math inline">\(k\)</span> は <span class="math inline">\(n!\)</span> を割り切ります。下のコードでは、まず階乗 <code>factorial</code> と記法 <code>n !</code> を定義し、同じ定理に明示的な証明（<code>dvd_factorial</code>）と <code>grind</code> による証明（<code>dvd_factorial'</code>）の二通りを与えています。</p>
+<pre class="lean"><code>def factorial : Nat → Nat
+  | 0 =&gt; 1
+  | n+1 =&gt; (n+1) * factorial n
+
+local notation:100 n "!" =&gt; factorial n
+
+-- Explicit proof
+theorem dvd_factorial :
+    ∀ n : Nat, ∀ k ≤ n, 0 &lt; k → k ∣ n ! := by
+  intro n
+  induction n with
+  | zero =&gt;
+    intro k hk hpos
+    omega
+  | succ n ih =&gt;
+    intro k hk hpos
+    change k ∣ (n + 1) * factorial n
+    by_cases h : k = n + 1
+    · subst k
+      exact Nat.dvd_mul_right _ _
+    · have hk' : k ≤ n := by omega
+      exact Nat.dvd_mul_left_of_dvd (ih k hk' hpos) _
+
+-- With grind
+theorem dvd_factorial' :
+    ∀ n : Nat, ∀ k ≤ n, 0 &lt; k → k ∣ n ! := by
+  intro n
+  induction n &lt;;&gt;
+    grind [Nat.dvd_mul_right,
+           Nat.dvd_mul_left_of_dvd,
+           factorial]</code></pre>
+<p>明示的な証明は <span class="math inline">\(n\)</span> に関する帰納法で進みます。基底の場合では仮定 <span class="math inline">\(k \le 0\)</span> と <span class="math inline">\(0 &lt; k\)</span> が矛盾し、<code>omega</code> がゴールを閉じます。帰納段階では <code>change</code> でゴールを <span class="math inline">\(k \mid (n+1) \cdot n!\)</span> の形に書き換え、場合分けします。<span class="math inline">\(k = n+1\)</span> なら <code>Nat.dvd_mul_right</code> で積を割り切り、そうでなければ <code>omega</code> が <span class="math inline">\(k \le n\)</span> を導き、帰納法の仮定から得た <span class="math inline">\(k \mid n!\)</span> を <code>Nat.dvd_mul_left_of_dvd</code> が積全体へ持ち上げます。</p>
+<p>実はこの「明示的な」証明も、線形算術の決定手続きである <code>omega</code> という自動化を使っています。<code>grind</code> 版はさらに進み、帰納法を設定したあと <code>&lt;;&gt;</code> で二つのゴールの両方に <code>grind</code> を適用します。場合分け、階乗の展開、算術的推論はすべて <code>grind</code> が引き受けます。</p>
+</section>
+<section id="前提選択" class="level3">
+<h3 class="anchored" data-anchor-id="前提選択">前提選択</h3>
+<p>ただし <code>grind</code> は引数なしで呼ばれてはいません。<code>Nat.dvd_mul_right</code>、<code>Nat.dvd_mul_left_of_dvd</code>、<code>factorial</code> という、明示的な証明で使ったのと同じ事実を受け取っています。タクティクは推論を担いますが、どの事実が関係するかは誰かが指示しなければなりません。</p>
+<p>この作業を<strong>前提選択</strong>と呼びます。Mathlib には数十万の補題がありますが、特定のゴールに関係するのはほんの一握りです。与える前提が少なすぎればゴールは証明不能になり、多すぎれば探索が爆発します。<a href="https://cmu-l3.github.io/lean-hammer/">LeanHammer</a> は前提選択を検索の問題として扱い、訓練した検索器で現在のゴールに役立ちそうな前提を選んで下流の自動化に渡します。帰納法のような全体構造は利用者や上位のシステムが決め、検索器が事実を見つけ、タクティクがそれらをつなぐという分担です。</p>
+</section>
+<section id="証明器としての言語モデル" class="level3">
+<h3 class="anchored" data-anchor-id="証明器としての言語モデル">証明器としての言語モデル</h3>
+<p>一段上では、言語モデルが証明全体を試みます。その一つである <a href="https://github.com/cmu-l3/llmlean">LLMLean</a> は、証明のどこでも呼び出せるタクティク <code>llmqed</code> を提供します。呼び出すと、ゴールとそれまでの証明からなる証明状態がモデルに送られ、モデルが証明候補を返し、Lean がそれを検査し、成功した場合に限って受理されます。</p>
+<p>最後の段階があるので、正しさがモデルに依存することはありません。モデルは信頼されない提案者にすぎず、妥当性を判定するのは Lean のカーネルです。実際、先ほどの <code>grind</code> 版のような証明はモデルが生成しうるもので、構造を組み立てるタクティクとドメイン固有の自動化を自由に組み合わせられます。何が生成されても、Lean は同じやり方で検査します。</p>
+</section>
+<section id="leanのためのエージェント" class="level3">
+<h3 class="anchored" data-anchor-id="leanのためのエージェント">Leanのためのエージェント</h3>
+<p>エージェントには Lean のワークスペースと自然言語の指示に加え、ターミナル、Web検索、Lean 自体へのアクセスが与えられます。下の図は、エージェントがこれらのツールを繰り返し呼び出してファイルを編集し結果を検査しながら、定義・言明・証明を生み出し、必要に応じて Comparator で検証する流れを示しています。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-diagram-48" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagram-48-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-diagram-48">flowchart TD
+  W["Lean workspace&lt;br/&gt;+ 指示"] --&gt; A["Agent"]
+  A --&gt; O["定義・命題・証明"]
+  A &lt;--&gt; T["Terminal"]
+  A &lt;--&gt; S["Web search"]
+  A &lt;--&gt; L["Lean"]
+  O -.-&gt; C["Comparator"]
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-48-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;5: エージェントが Lean workspace と指示を受け取り、Terminal・Web search・Lean を使って定義・命題・証明を生成し、必要に応じて Comparator で検証する流れ。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>重要な変化は出力の範囲です。エージェントは証明開発全体を構築することさえでき、実際そのように使われることが増えています。そのぶん信頼の問いは切実になります。Comparator で鍵となる言明が改変されていないかを確かめ、複数の独立カーネルで再検査すれば、単一実装の健全性バグからも身を守れます。これらの検査は任意ですが、エージェントに与える自由が大きいほど価値が高まります。</p>
+<p>実装には二つの系統があります。一つはオープンソースのエージェントで、たとえば <a href="https://github.com/cmu-l3/Leanimum-agent">Leanimum</a> は「Leanで定理を証明しプログラムを書くための100行のAIエージェント」です。mini SWE agent の上に意図的に最小限に作られ、主にターミナル経由で Lean などを呼び出します。全体を通読でき、好みのモデルを差し込めるので実験のベースラインに便利です。もう一つは OpenAI Codex のような汎用コーディングエージェントを Lean プロジェクトのターミナルで動かす方法です。これらは Lean による形式化を十分こなせるようになっており、今日形式化を始める実用的な方法は、多くの場合ワークスペースで汎用エージェントを起動して指示を与えるだけになっています。</p>
+</section>
+</section>
+<section id="事例研究相互情報量の恒等式をエージェントで形式化する" class="level2">
+<h2 class="anchored" data-anchor-id="事例研究相互情報量の恒等式をエージェントで形式化する">事例研究：相互情報量の恒等式をエージェントで形式化する</h2>
+<p>題材は、多くの機械学習研究者が一度は手にする情報理論の標準的教科書、Cover と Thomas の <em>Elements of Information Theory</em> です。同書の相互情報量を扱う箇所では、二つの確率変数 <span class="math inline">\(X\)</span> と <span class="math inline">\(Y\)</span> の相互情報量が、<span class="math inline">\(X\)</span> のエントロピーから <span class="math inline">\(Y\)</span> を与えたときの <span class="math inline">\(X\)</span> の条件付きエントロピーを引いたものに等しいという基本的な恒等式が導かれています。</p>
+<p><span class="math display">\[
+\begin{aligned}
+I(X;Y) &amp;= \sum_{x,y} p(x,y) \log \frac{p(x,y)}{p(x)p(y)} \\
+&amp;= \sum_{x,y} p(x,y) \log \frac{p(x\mid y)}{p(x)} \\
+&amp;= -\sum_{x,y} p(x,y) \log p(x) + \sum_{x,y} p(x,y) \log p(x\mid y) \\
+&amp;= -\sum_{x} p(x) \log p(x) - \left(-\sum_{x,y} p(x,y) \log p(x\mid y)\right) \\
+&amp;= H(X) - H(X\mid Y).
+\end{aligned}
+\]</span></p>
+<p>各行では、まず相互情報量の定義を書き、<span class="math inline">\(p(x,y) = p(x\mid y)\,p(y)\)</span> で比を書き換えます。続いて商の対数を二つの和に分け、一つ目の和で <span class="math inline">\(y\)</span> を周辺化し、最後に二つの項をエントロピーと条件付きエントロピーとして読み取ります。導出は短いものの、証明検査器が無条件には認めない事柄に暗黙のうちに依存しています。条件付き確率がきちんと定義されていること、対数を正の量に対してとること、和が適切な集合の上を動くことです。形式化が非形式的な言明から食い違うのはまさにこうした細部であり、後でエージェントの出力を監査するときの焦点になります。</p>
+<section id="エージェントへのプロンプト" class="level3">
+<h3 class="anchored" data-anchor-id="エージェントへのプロンプト">エージェントへのプロンプト</h3>
+<p>設定は意図的に最小限にしてあります。最初は Lean のプロジェクトすらなく、空のフォルダの <code>resources/</code> に教科書のコピーが置かれているだけです。汎用コーディングエージェントの Codex に、次のプロンプトを与えます。</p>
+<pre class="text"><code>Read §2.4, equations (2.35)–(2.39) from Cover and Thomas in resources/.
+For finite alphabets, propose a Lean statement of the final identity and
+show me how you define I(X;Y), H(X), and H(X|Y). Stop there. Set up a
+Lean project with Lean 4.35.0.</code></pre>
+<p>このプロンプトには三つの重要な選択が含まれています。第一に、問題を<strong>有限アルファベット</strong>に限定しています。こうすると期待値はすべて有限和になり、測度論的確率論が要りません。第二に、求めているのは<strong>言明と定義</strong>だけで、証明は求めていません。鍵は「Stop there」という指示です。これにより、証明に取りかかる前に人間が定義と定理の言明を確認できるチェックポイントが生まれます。誤った言明の証明は、どれほど入念に検査されても無価値です。この順序は、人間の注意が最も必要な箇所にそれを向けるためのものです。第三に、Lean のバージョンを固定して、プロジェクトの再現性を確保しています。</p>
+</section>
+<section id="生成された言明" class="level3">
+<h3 class="anchored" data-anchor-id="生成された言明">生成された言明</h3>
+<p>エージェントは Lean のプロジェクトを作成し、定義と定理の言明を含むファイル <code>LeanTutorialStatement.lean</code> を書き出しました。証明は <code>sorry</code> のまま残されています。</p>
+<pre class="lean"><code>namespace CoverThomas
+
+@[expose] public noncomputable section
+
+/-- Joint probability mass function of X and Y on finite alphabets. -/
+structure JointLaw (α β : Type*) [Fintype α] [Fintype β] where
+  mass : α → β → ℝ
+  nonneg : ∀ x y, 0 ≤ mass x y
+  total : (∑ x, ∑ y, mass x y) = 1
+
+variable {α β : Type*} [Fintype α] [Fintype β]
+
+def marginalX (p : JointLaw α β) (x : α) : ℝ := ∑ y, p.mass x y
+
+def marginalY (p : JointLaw α β) (y : β) : ℝ := ∑ x, p.mass x y
+
+def mutualInfo (p : JointLaw α β) : ℝ :=
+  ∑ x, ∑ y, p.mass x y * Real.logb 2 (p.mass x y / (marginalX p x * marginalY p y))
+
+def entropyX (p : JointLaw α β) : ℝ :=
+  -(∑ x, marginalX p x * Real.logb 2 (marginalX p x))
+
+def condEntropyXGivenY (p : JointLaw α β) : ℝ :=
+  -(∑ x, ∑ y, p.mass x y * Real.logb 2 (p.mass x y / marginalY p y))
+
+/-- Cover and Thomas, §2.4, equation (2.39). -/
+theorem mutualInfo_eq_entropyX_sub_condEntropyXGivenY (p : JointLaw α β) :
+    mutualInfo p = entropyX p - condEntropyXGivenY p := by
+  sorry
+
+end
+
+end CoverThomas</code></pre>
+<p>各部分は教科書の概念に対応しています。<code>JointLaw</code> は有限型 <code>α</code>、<code>β</code> 上の同時確率質量関数をまとめた構造体です（有限性は <code>Fintype</code> インスタンスで表されます）。実数値関数 <code>mass</code>、非負性の証明 <code>nonneg</code>、総和が 1 であることの証明 <code>total</code> の三つのフィールドをもちます。<code>marginalX</code> と <code>marginalY</code> は、もう一方の変数について足し合わせた周辺分布です。<code>mutualInfo</code> は相互情報量の定義を <code>Real.logb 2</code> による底 2 の対数でそのまま書き写したものです。<code>entropyX</code> は周辺分布を用いたエントロピー、<code>condEntropyXGivenY</code> は <span class="math inline">\(p(x\mid y)\)</span> を商 <code>p.mass x y / marginalY p y</code> として表した条件付きエントロピーです。定理は、任意の同時分布則 <code>p</code> について最終行の恒等式が成り立つと主張しています。<code>noncomputable</code> が付いているのは対数などの実数演算を実行可能なコードとして評価できないためで、証明で定義を使うことには影響しません。</p>
+<p>この時点では何も証明されておらず、<code>sorry</code> がそれを明示しています。得られたのは、一見もっともらしく教科書の記法にも忠実な形式的言明の候補です。しかし、もっともらしく見えることと正しいことは別物です。証明を頼む前に、特に除算と対数の扱いに注意しながら、定義と言明を意図した数学と突き合わせる必要があります。</p>
+</section>
+</section>
+<section id="証明の前に言明と定義を監査する" class="level2">
+<h2 class="anchored" data-anchor-id="証明の前に言明と定義を監査する">証明の前に言明と定義を監査する</h2>
+<p>エージェントに証明を頼む前に、省略したくなるものの決して省略してはならない段階があります。形式的言明が本当に意図した主張になっているかを判断する段階です。証明が保証するのは、それが証明する言明だけです。言明やそれが依拠する定義が意図と異なっていれば、その保証は私たちの目的にとって無価値になります。</p>
+<section id="名前ではなく定義を読む" class="level3">
+<h3 class="anchored" data-anchor-id="名前ではなく定義を読む">名前ではなく定義を読む</h3>
+<p>中心となる定理は、<span class="math inline">\(\alpha \times \beta\)</span> 上のすべての同時分布則 <span class="math inline">\(p\)</span> について、相互情報量が <span class="math inline">\(X\)</span> のエントロピーから <span class="math inline">\(Y\)</span> を与えたときの <span class="math inline">\(X\)</span> の条件付きエントロピーを引いたものに等しい、と読めます。しかし、この読み方は名前に依存しています。言明は自分では定義していない四つの概念、<code>JointLaw</code>、<code>mutualInfo</code>、<code>entropyX</code>、<code>condEntropyXGivenY</code> を用いており、さらにこれらは周辺分布に依存しています。名前が誤解を招くものであっても Lean はまったく気にしませんし、名前だけを確認する読者は何も知ることができません。したがって、それぞれの定義を確認しなければなりません。</p>
+</section>
+<section id="同時分布とその周辺分布" class="level3">
+<h3 class="anchored" data-anchor-id="同時分布とその周辺分布">同時分布とその周辺分布</h3>
+<p>監査は、定理が量化している対象である <code>JointLaw</code> から始めます。これは質量関数 <span class="math inline">\(p(x,y)\)</span> に二つの証明義務を付けたものです。すべての値が非負であること（<code>nonneg</code>）と、値の総和が 1 であること（<code>total</code>）です。これは有限直積空間上の確率分布の教科書的な定義です。<code>Fintype</code> の仮定により扱う範囲は離散かつ有限の設定に限られますが、これはモデル化上の選択であり、読者はそれを自覚的に受け入れるべきです。周辺分布も期待どおりの和になっています。</p>
+<p><span class="math display">\[
+p_X(x) = \sum_{y} p(x,y), \qquad p_Y(y) = \sum_{x} p(x,y).
+\]</span></p>
+<p>ここで、たとえば <code>total</code> フィールドが欠けていたとすると、定理は任意の非負関数について量化することになり、言明はもはや確率分布についてのものではなくなります。一つのフィールドの有無が、主張の意味を変えてしまうのです。</p>
+</section>
+<section id="情報理論的な量と境界的な場合" class="level3">
+<h3 class="anchored" data-anchor-id="情報理論的な量と境界的な場合">情報理論的な量と境界的な場合</h3>
+<p>三つの量を底 2 の通常の記法で書けば次のとおりで、標準的な定義と一致します。</p>
+<p><span class="math display">\[
+\begin{aligned}
+I(X;Y) &amp;= \sum_{x}\sum_{y} p(x,y)\,\log_2 \frac{p(x,y)}{p_X(x)\,p_Y(y)},\\
+H(X) &amp;= -\sum_{x} p_X(x)\,\log_2 p_X(x),\\
+H(X \mid Y) &amp;= -\sum_{x}\sum_{y} p(x,y)\,\log_2 \frac{p(x,y)}{p_Y(y)}.
+\end{aligned}
+\]</span></p>
+<p>したがって定理のゴールは意図どおり <span class="math inline">\(I(X;Y) = H(X) - H(X \mid Y)\)</span> です。</p>
+<p>ただし、紙の上で式が一致することを確かめるだけでは監査は終わりません。本当に問うべきは、各定義が境界的な場合にも意図どおりに振る舞うかどうかです。私たちなら別の扱いをしたであろう境界的な場合を含む定義であっても、エージェントは Lean が受理する証明を生成できてしまうことがあり、その証明は意図とは別のことを示していることになります。</p>
+<p>この例では、境界的な場合は確率が 0 になるところで生じます。Lean の実数は全域的で、0 による除算は <span class="math inline">\(0\)</span> を返し、<code>Real.logb 2 0</code> も <span class="math inline">\(0\)</span> です。したがって <span class="math inline">\(p(x,y) = 0\)</span> である項は <span class="math inline">\(0 \cdot (\text{何らかの値}) = 0\)</span> となり、通常の規約 <span class="math inline">\(0 \log 0 = 0\)</span> と一致します。周辺分布 <span class="math inline">\(p_Y(y)\)</span> が 0 であれば、非負性によりその列のすべての <span class="math inline">\(p(x,y)\)</span> も 0 となるので、問題となる商には常に 0 が掛けられます。もし定義が別の式を用いていて、たとえば <span class="math inline">\(p(x,y)\)</span> の因子の外側で <span class="math inline">\(p_Y(y)\)</span> による除算を行っていたなら、こうした全域性の規約によって退化した分布上での量の意味が気づかれないまま変わりえました。</p>
+<p>ここでは Lean の規約がたまたま情報理論の規約と一致しています。これを仮定せずに明示的に確認することこそが、監査の中身です。守るべき規律は、言明を読み、それが用いるすべての定義を読み、さらにそれらの定義が用いる定義へとたどり、すべてが実際に証明したいことと整合していると確認することです。</p>
+</section>
+<section id="証明の依頼" class="level3">
+<h3 class="anchored" data-anchor-id="証明の依頼">証明の依頼</h3>
+<p>言明と定義の両方に納得できれば、残る作業はエージェントにとって適切に設定されたタスクになります。指示は次のように簡単なもので十分です。</p>
+<pre class="text"><code>&gt; Thank you, please prove the theorem.</code></pre>
+<p>エージェントは定理中の <code>sorry</code> を Lean が受理する証明に置き換えなければなりません。監査によって目標の意味はすでに確定しています。ここから先、受理される証明はどれも、似て非なるものではなく、私たちが意図した恒等式の証明になります。</p>
+</section>
+</section>
+<section id="leanは何を検査したのか" class="level2">
+<h2 class="anchored" data-anchor-id="leanは何を検査したのか">Leanは何を検査したのか</h2>
+<p>監査を終えたうえでエージェントに証明を依頼すると、Lean が受理する証明が得られました。ここで立ち止まり、何が保証されたのかを正確に問うておく価値があります。その答えは、形式的証明と、それが写し取ろうとしている教科書の議論を比べると見えやすくなります。下のコードが、エージェントの生成した証明の全体です。</p>
+<pre class="lean"><code>theorem mutualInfo_eq_entropyX_sub_condEntropyXGivenY (p : JointLaw α β) :
+    mutualInfo p = entropyX p - condEntropyXGivenY p := by
+  have splitTerm (x : α) (y : β) :
+      p.mass x y * Real.logb 2 (p.mass x y / (marginalX p x * marginalY p y)) =
+        p.mass x y * Real.logb 2 (p.mass x y / marginalY p y) -
+        p.mass x y * Real.logb 2 (marginalX p x) := by
+    by_cases hxy : p.mass x y = 0
+    · simp [hxy]
+    have hpos := lt_of_le_of_ne (p.nonneg x y) (Ne.symm hxy)
+    have hx : 0 &lt; marginalX p x :=
+      hpos.trans_le (Finset.single_le_sum (fun j _ =&gt; p.nonneg x j) (Finset.mem_univ y))
+    have hy : 0 &lt; marginalY p y :=
+      hpos.trans_le (Finset.single_le_sum (fun i _ =&gt; p.nonneg i y) (Finset.mem_univ x))
+    rw [div_mul_eq_div_div_swap, Real.logb_div (div_ne_zero hxy hy.ne') hx.ne', mul_sub]
+  simp only [mutualInfo, entropyX, condEntropyXGivenY, splitTerm, Finset.sum_sub_distrib,
+    ← Finset.sum_mul, neg_sub_neg]
+  rfl</code></pre>
+<p>この証明は明快な二部構成になっています。第一に、補助的な事実 <code>splitTerm</code> が相互情報量の各被加数を書き換えます。各組 <span class="math inline">\((x,y)\)</span> について、</p>
+<p><span class="math display">\[
+p(x,y)\log_2 \frac{p(x,y)}{p(x)p(y)}
+\]</span></p>
+<p>を二つの項の差に分解するのです。<span class="math inline">\(p(x,y)=0\)</span> の場合は簡約で片づきます。そうでない場合は、まず <span class="math inline">\(p(x,y)\)</span> が厳密に正であることを導きます。各周辺分布は <span class="math inline">\(p(x,y)\)</span> を項として含む和なので、<span class="math inline">\(p(x)\)</span> と <span class="math inline">\(p(y)\)</span> もともに正になり、商の対数を分解できるようになります。第二に、ただ一度の <code>simp only</code> が <code>mutualInfo</code>、<code>entropyX</code>、<code>condEntropyXGivenY</code> の定義を展開し、和の内部で <code>splitTerm</code> を適用し、和を差の上に分配してくくり出します。残ったゴールは <code>rfl</code> で閉じます。</p>
+<p>比較のため、Cover と Thomas の教科書の証明を見ると、次のような等式の連鎖として進みます。</p>
+<p><span class="math display">\[
+\begin{aligned}
+I(X;Y) &amp;= \sum_{x,y} p(x,y) \log \frac{p(x,y)}{p(x)p(y)} \\
+&amp;= \sum_{x,y} p(x,y) \log \frac{p(x|y)}{p(x)} \\
+&amp;= -\sum_{x,y} p(x,y) \log p(x) + \sum_{x,y} p(x,y) \log p(x|y) \\
+&amp;= -\sum_{x} p(x) \log p(x) - \left(-\sum_{x,y} p(x,y) \log p(x|y)\right) \\
+&amp;= H(X) - H(X|Y).
+\end{aligned}
+\]</span></p>
+<p>二つの議論は似ています。<code>splitTerm</code> はおおよそ 2 行目から 3 行目への段階に対応し、そこでは <span class="math inline">\(\frac{p(x,y)}{p(y)}\)</span> が <span class="math inline">\(p(x|y)\)</span> の役割を果たします。最後の <code>simp only</code> は、和をエントロピーの項にまとめる段階におおよそ対応します。しかし、この類似は人間が見て取るものであって、Lean が保証するものではありません。</p>
+<section id="保証の範囲" class="level3">
+<h3 class="anchored" data-anchor-id="保証の範囲">保証の範囲</h3>
+<p>Lean が検査するのはただ一つ、<strong>この形式的証明がこの形式的言明を確立する</strong>ということです。監査によって形式的言明が教科書の連鎖の最初と最後の行を忠実に捉えていると確認できていれば、恒等式そのものについては確かな保証が得られます。</p>
+<p>一方で、途中の行が検証されたわけではありません。教科書の書き換えの順序や、確率ゼロの項と条件付き確率の暗黙の扱いを、Lean は調べていません。Lean が調べたのはタクティクから構築された別の対象であり、それがたまたま教科書を大まかになぞる経路で同じ結論に到達しているにすぎません。</p>
+<p>教科書の議論そのものにも確信を得たい場合は、追加の作業として二つの選択肢があります。一つは、形式的証明を教科書と並べて読み、各段階が一致しているかを判断することです。これは非形式的な根拠であり、その信頼性は読み手の注意深さに左右されます。もう一つは、連鎖の各行の間の等式をそれぞれ独立した補題として形式化し、一つずつ証明させることです。そうすれば Lean は端点だけでなく各段階について個別に保証を与えます。</p>
+<p>この教訓は例を超えて一般化できます。下の図は、非形式的な命題と証明が AI モデルによって形式化され、Lean に検査される流れを示しています。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-diagram-61" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagram-61-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-diagram-61">flowchart LR
+  IS["非形式的な命題"]
+  IP["非形式的な証明"]
+  BK["書籍・論文・スケッチ"]
+  AI["AI model"]
+  subgraph LEAN["Lean が検査する範囲"]
+    FS["形式的な命題"]
+    FP["形式的な証明"]
+    PC["Proof checker"]
+  end
+  OK["✓"]
+  IS --&gt; AI
+  IP --&gt; AI
+  BK --&gt; AI
+  AI --&gt; FS
+  AI --&gt; FP
+  FS --&gt; PC
+  FP --&gt; PC
+  PC --&gt; OK
+  IS -. "? 主張と一致するか" .- FS
+  IS -. "? 議論は正しいか" .- IP
+  IP -. "? 同じ議論に従うか" .- FP
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-61-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;6: 非形式的な命題と証明がAIモデルで形式化されてLeanに検査される流れと、Leanが検査しない対応関係（?）を示す図。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Lean の保証が及ぶのは、形式的証明が形式的言明を確立するという関係だけです。図の点線で示した三つの関係は、その範囲の外にあります。定義と言明が意図した主張に合致しているか、非形式的な議論が正しいか、形式的証明がその議論に沿っているかです。エージェントが条件付きエントロピーを誤って定義しても、誤った言明に対する正しい証明であれば Lean は受理します。また、別の補題や力任せの自動化で証明しても、妥当であれば受理されます。要するに、形式的な世界の内部のつながりは Lean の責任であり、非形式的な世界と形式的な世界とのつながりは人間の責任なのです。</p>
+</section>
+</section>
+<section id="形式的言明を書くのは誰か" class="level2">
+<h2 class="anchored" data-anchor-id="形式的言明を書くのは誰か">形式的言明を書くのは誰か</h2>
+<p>形式的言明は、実際に何が証明されたのかを決める部分です。そのため、人間の判断が最も重要になる箇所でもあります。言明を書く責任の分け方は、大きく二つのパターンに分かれます。</p>
+<section id="パターン1先に言明を定める" class="level3">
+<h3 class="anchored" data-anchor-id="パターン1先に言明を定める">パターン1：先に言明を定める</h3>
+<p>第一のパターンでは、証明を試みる前に人間が形式的言明を作成します。定義の下書きや非形式的主張の翻訳にAIの助けを借りてもかまいません。大切なのは、次の段階に進む前に、言明のレビューと確定に十分な労力をかけることです。</p>
+<p>言明が確定すると、AIモデルはその言明を受け取ります。あわせて非形式的言明、非形式的証明、補助となる文献も受け取り、形式的証明を生成します。Leanは、生成された証明を確定済みの言明に照らして検査します。証明を探索している間に言明が変わることはありません。したがって人間によるレビューは最初の一度で済み、受理された証明はどれも意図した問いに答えるものになります。</p>
+<p>先に取り上げたリーマン予想の認証は、このパターンの一例です。そこでの第一の基準である「言明が正しいこと」の根拠は、言明が新しいものではないという点にありました。使われたのはMathlibに既存の <code>RiemannHypothesis</code> で、Leanと数論の専門家が慎重に吟味してきたものです。そのため、この予想の忠実な形式化として広く受け入れられています。つまりこの言明は、どんな証明が現れるよりずっと前に、実質的に「先に定められて」いたわけです。残りの基準は、ワークフローの他のつながりを扱っていました。ライブラリがコンパイルできること、証明された定理がMathlibの言明とまさに一致することを比較ツールが確かめること、複数の独立カーネルがエクスポートされた証明を受理すること、の三つです。</p>
+</section>
+<section id="パターン2言明を生成させて監査する" class="level3">
+<h3 class="anchored" data-anchor-id="パターン2言明を生成させて監査する">パターン2：言明を生成させて監査する</h3>
+<p>第二のパターンでは、相互情報量の事例研究のように、AIエージェントが非形式的な入力から形式的言明と形式的証明の両方を生成します。下の図は、AIモデルが命題と証明の両方を作り、Leanが証明を検査し、生成された命題を人間が監査するという流れを示しています。</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-diagram-63" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagram-63-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+
+<pre class="mermaid mermaid-js" data-label="fig-diagram-63">flowchart LR
+  IS["非形式的な命題"] --&gt; AI["AI model"]
+  IP["非形式的な証明"] --&gt; AI
+  BK["書籍・論文・スケッチ"] --&gt; AI
+  H["人間（命題を監査）"] --&gt; FS
+  subgraph LEAN["Lean による検査"]
+    FS["形式的な命題"]
+    FP["形式的な証明"]
+    PC["Proof checker"]
+  end
+  AI --&gt; FS
+  AI --&gt; FP
+  FS --&gt; PC
+  FP --&gt; PC
+  PC --&gt; OK["✓"]
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagram-63-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;7: AIモデルが形式的な命題と証明の両方を生成してLeanが証明を検査し、生成された命題は人間が監査するワークフロー。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>このやり方のほうが速い場合もありますが、作業の順序は逆になります。Leanが証明を受理したという事実は、生成された言明が正しいかどうかについて何も語りません。そのため人間は、生成された言明を監査する必要があります。定義を読み、仮定を確認し、定理が意図した主張を表していることを確かめるのです。そのうえでComparatorのようなツールを使えば、レビューした言明と実際に証明された言明が同一であることを確認できます。</p>
+<p>どちらのワークフローでも、形式的な結果への信頼は二つを組み合わせて築かれます。一つはLeanによる検査、もう一つはLeanが見ていないすべての事柄についての人間による確認です。</p>
+</section>
+</section>
+<section id="まとめ" class="level2">
+<h2 class="anchored" data-anchor-id="まとめ">まとめ</h2>
+<p>エージェントの登場によって、多くの作業でLeanを使うのに必要な労力は劇的に小さくなりました。形式的言明を書き、証明を探し、ライブラリに足りない定義を補う作業まで、いまではエージェントに任せられます。ただ、手軽になったぶん、二つの問いがこれまで以上に切実になっています。</p>
+<p>一つ目は、Leanによる検査の成功が実際にどのような保証を与えるのかという問いです。答えは、<strong>形式的証明が形式的言明を確立すること</strong>です。それ以上でも以下でもありません。カーネルが確かめているのは、ある項が主張された型に住むかどうかです。複数の独立カーネルやComparatorを使えば、その確認をさらに堅牢にできます。それでも、確かめられるのは形式的世界の内部のつながりに限られます。</p>
+<p>二つ目は、人間による監督がどこでなお必要なのかという問いです。必要なのは、まず<strong>定義と言明が意図した主張を捉えているかの確認</strong>です。<code>two := 1</code> のような誤解を招く名前や、0除算の扱いのような境界的な場合は、Leanにとっては問題になりません。しかし主張の意味を大きく変えてしまうことがあります。さらに必要な場合には、<strong>非形式的な議論が健全であり、形式的証明がそれに忠実に従っているかの確認</strong>も人間の役目になります。教科書の途中の式まで確信したいのであれば、対応関係を点検するか、各段階を補題として形式化しなければなりません。</p>
+<p>この二つの問いを念頭に置いておけば、AIが生成した形式的証明を、思い込みではなく根拠のある確信をもって活用できるはずです。</p>
+<hr>
+<p><em>この記事は、YouTube動画「<a href="https://www.youtube.com/watch?v=kV598ytepMI">Lean for Machine Learning Researchers</a>」の内容をもとに作成しました。</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function() {
+  // Only run on post pages
+  const path = window.location.pathname;
+  if (!path.includes('/posts/')) return;
+
+  // Normalize path for comparison (remove trailing slash, ensure index.html)
+  function normalizePath(p) {
+    p = p.replace(/\/$/, '');
+    if (!p.endsWith('.html')) p += '/index.html';
+    return p;
+  }
+
+  const currentNorm = normalizePath(path);
+
+  // Determine the base URL (handles both root and subdirectory deployments)
+  const base = document.querySelector('meta[name="quarto:offset"]');
+  const baseUrl = base ? base.content : '../..';
+
+  Promise.all([
+    fetch(baseUrl + '/listings.json').then(r => r.json()),
+    fetch(baseUrl + '/search.json').then(r => r.json())
+  ]).then(([listings, searchData]) => {
+    const items = listings[0].items;
+
+    // Build a title lookup from search.json (only top-level entries with no section)
+    const titleMap = {};
+    searchData.forEach(entry => {
+      if (!entry.section) {
+        titleMap[normalizePath('/' + entry.href)] = entry.title;
+      }
+    });
+
+    // Find current post index
+    const currentIndex = items.findIndex(item => normalizePath(item) === currentNorm);
+    if (currentIndex === -1) return;
+
+    // In listings.json, items are newest-first.
+    // "Next" = newer post (index - 1), "Previous" = older post (index + 1)
+    const newerItem = currentIndex > 0 ? items[currentIndex - 1] : null;
+    const olderItem = currentIndex < items.length - 1 ? items[currentIndex + 1] : null;
+
+    if (!newerItem && !olderItem) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'post-nav';
+    nav.setAttribute('aria-label', 'Post navigation');
+
+    const olderTitle = olderItem ? (titleMap[normalizePath(olderItem)] || 'Previous post') : '';
+    const newerTitle = newerItem ? (titleMap[normalizePath(newerItem)] || 'Next post') : '';
+
+    nav.innerHTML =
+      '<div class="post-nav-item post-nav-older">' +
+        (olderItem
+          ? '<a href="' + baseUrl + olderItem + '">' +
+              '<span class="post-nav-label">&larr; Previous</span>' +
+              '<span class="post-nav-title">' + olderTitle + '</span>' +
+            '</a>'
+          : '') +
+      '</div>' +
+      '<div class="post-nav-item post-nav-newer">' +
+        (newerItem
+          ? '<a href="' + baseUrl + newerItem + '">' +
+              '<span class="post-nav-label">Next &rarr;</span>' +
+              '<span class="post-nav-title">' + newerTitle + '</span>' +
+            '</a>'
+          : '') +
+      '</div>';
+
+    // Insert before the closing </div> of #content
+    const content = document.getElementById('quarto-document-content');
+    if (content) {
+      content.appendChild(nav);
+    }
+  }).catch(function(err) {
+    console.warn('Post navigation failed to load:', err);
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jiwasawa\.github\.io\/blog_jp");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
