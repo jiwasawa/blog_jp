@@ -12,6 +12,17 @@
 <generator>quarto-1.8.27</generator>
 <lastBuildDate>Thu, 10 Dec 2026 15:00:00 GMT</lastBuildDate>
 <item>
+  <title>Anthropic Model 7のアライメントリスク評価：no-CoT能力の飛躍と次世代AIの安全性</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/alignment-updates-anthropic/</link>
+  <description><![CDATA[ AnthropicのModel 7におけるno-CoT能力の飛躍とCovert Capabilitiesの増大が、AIの監視可能性に深刻な課題を突きつける一方、過去のインシデント再現実験で示された慎重さから、開発ペースの意図的減速という異例の措置に至ったAIアライメントリスク評価の最新動向を分析する。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/alignment-updates-anthropic/</guid>
+  <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/alignment-updates-anthropic/202612111530.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
   <title>AIが書いた証明をどこまで信じてよいか：Leanによる形式検証入門</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
   <link>https://jiwasawa.github.io/blog_jp/posts/lean-for-ml-researchers/</link>
@@ -120,18 +131,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/terminal-bench-2026-alex-ryan/</guid>
   <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/terminal-bench-2026-alex-ryan/202611241059.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>Raspberry Piから生まれたMetaの「Muse」：AIエージェント時代にPMへ求められるTasteの復権</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/meta-muse-mona/</link>
-  <description><![CDATA[ MetaのAIエージェント「Muse」開発秘話から、Agentic AI時代にProduct Managerへ求められる「Taste」の重要性を、プロトタイプ駆動開発、UXデザイン、Evalの課題、そしてAIスロップの海を生き抜くための戦略を分析する。 ]]></description>
-  <category>LLM</category>
-  <category>AI</category>
-  <category>Podcast</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/meta-muse-mona/</guid>
-  <pubDate>Wed, 18 Nov 2026 15:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/meta-muse-mona/202611191701.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
