@@ -1,5 +1,5 @@
 ---
-title: "Meta「Muse」の狂気と合理性：Personal Superintelligenceはいかにして創られたか"
+title: "Alexandr Wang: Meta「Muse」の狂気と合理性"
 description: "MetaのPersonal Superintelligence構想を具現化したAIエージェントMuseがいかにして誕生し、コーディングエージェント市場を無視して消費者向けAIで業界の常識を覆したのか、Scale AI買収の舞台裏と共に事業戦略と組織論を分析する。"
 author: "Junichiro Iwasawa"
 date: "2026-12-13"
