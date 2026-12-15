@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Junichiro Iwasawa">
+<meta name="description" content="Artificial Analysis v5の登場は、パブリックベンチマークの限界を露呈させ、AI評価のプライベート化、コスト・スピードを考慮したPareto Frontierへの注目、System 1モデルの台頭、そして物理世界におけるAgentic Roboticsの評価基盤構築という、AI開発と評価の新たなパラダイムシフトを浮き彫りにする。">
+
+<title>Artificial Analysis v5が突きつけるパブリックベンチマークの限界と、Agentic AIの現実</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-96e7cdb913fa55cb0816f9e453587b79.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8BXHXPDSCJ"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8BXHXPDSCJ', { 'anonymize_ip': true});
+</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Artificial Analysis v5が突きつけるパブリックベンチマークの限界と、Agentic AIの現実 – miscellaneous notes">
+<meta property="og:description" content="Artificial Analysis v5の登場は、パブリックベンチマークの限界を露呈させ、AI評価のプライベート化、コスト・スピードを考慮したPareto Frontierへの注目、System 1モデルの台頭、そして物理世界におけるAgentic Roboticsの評価基盤構築という、AI開発と評価の新たなパラダイムシフトを浮き彫りにする。">
+<meta property="og:image" content="https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/202612141055.jpg">
+<meta property="og:site_name" content="miscellaneous notes">
+<meta property="og:image:height" content="600">
+<meta property="og:image:width" content="600">
+<meta name="twitter:title" content="Artificial Analysis v5が突きつけるパブリックベンチマークの限界と、Agentic AIの現実 – miscellaneous notes">
+<meta name="twitter:description" content="Artificial Analysis v5の登場は、パブリックベンチマークの限界を露呈させ、AI評価のプライベート化、コスト・スピードを考慮したPareto Frontierへの注目、System 1モデルの台頭、そして物理世界におけるAgentic Roboticsの評価基盤構築という、AI開発と評価の新たなパラダイムシフトを浮き彫りにする。">
+<meta name="twitter:image" content="https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/202612141055.jpg">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="ウェブサイト">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">miscellaneous notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Junichiro Iwasawa</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/jiwasawa"> <i class="bi bi-twitter" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/junichiro-iwasawa-875b37130/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jiwasawa"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Artificial Analysis v5が突きつけるパブリックベンチマークの限界と、Agentic AIの現実</h1>
+                  <div>
+        <div class="description">
+          Artificial Analysis v5の登場は、パブリックベンチマークの限界を露呈させ、AI評価のプライベート化、コスト・スピードを考慮したPareto Frontierへの注目、System 1モデルの台頭、そして物理世界におけるAgentic Roboticsの評価基盤構築という、AI開発と評価の新たなパラダイムシフトを浮き彫りにする。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">LLM</div>
+                <div class="quarto-category">AI</div>
+                <div class="quarto-category">Podcast</div>
+                <div class="quarto-category">Latent Space Podcasts</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p>Junichiro Iwasawa </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">公開</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">2026年12月15日</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+<p><a href="https://youtu.be/fJ9ikum0zaA?si=uMLsB9d0Zr5G6coT">Latent Spaceの最新podcast</a>に、Artificial AnalysisのMicah Hill-SmithとGeorge Cameronが登場し、彼らの最新ベンチマーク群であるArtificial Analysis Intelligence Index v5について2時間弱にわたるディープな議論を展開した。</p>
+<p>GoogleやMicrosoftの決算説明会で引用されるほどには業界標準としての地位を確立したArtificial Analysisだが、今回のv5リリースは、単なるリーダーボードの更新ではない。それは、LLM開発企業たちによる「ベンチマークハック（Benchmaxxing）」に対する明確な宣戦布告であり、同時にAI評価というビジネスがいかに泥臭く、かつ資本集約的なゲームになりつつあるかを示すものである。本稿では、podcastで語られたインサイトおよび関連データを元に、Intelligence Index v5の構造的変化、モデル評価のパラダイムシフト、そして彼らが向かうRoboticsという狂気の沙汰について分析する。</p>
+<section id="パブリックベンチマークはオワコンか" class="level2">
+<h2 class="anchored" data-anchor-id="パブリックベンチマークはオワコンか">パブリックベンチマークはオワコンか？</h2>
+<p>今回のIntelligence Index v5における最大の変化は、スコアの60%がプライベートなテストセット、もしくは非公開のホールドアウトデータに依存するようになったことだ。評価の構成も、Knowledge Work、Coding、Science、Generalの4カテゴリに25%ずつ綺麗に分割されている。</p>
+<p>なぜプライベート化を推し推めるのか？結論から言えば、公開されたパブリックベンチマークは遅かれ早かれモデル開発者によってハックされるからである。Podcast内で彼らはこれを「Benchmaxxing」と呼んでいるが、意図的であれ無意識であれ、SWE-benchやGSM8Kのようなテストセットにモデルが過学習（Overfitting）している現状がある。トレーニングデータにテストセットが直接混入するケースは稀になったとはいえ、RL（強化学習）のタスク設計においてテストセットに酷似した環境を構築することで、汎化性能の向上を伴わずに特定のベンチマークスコアだけをHill Climbing（山登り）する現象が常態化しているのだ。</p>
+<p>もはやパブリックベンチマークのスコアを額面通りに受け取って「うちのモデルがSOTAを取りました」と無邪気に喜んでいるのは、素人か株主へのアピールに必死な経営者くらいだろう。Artificial AnalysisはこのGoodhartの法則に真っ向から立ち向かうため、評価指標の過半数をブラックボックス化するという決断を下した。</p>
+<p>新たに導入されたTerminal-Bench-Scienceは、Agenticな科学研究能力をターミナル環境で測定するものであり、Science領域への評価の比重を大きく引き上げている。また、Cognitionが開発したFrontierCode 2.0の採用に加え、HLE-Diamond、AA-Omniscience、CritPt v2といった指標もアップデートされ、一部はより現実のユースケースに即したAgenticフォーマットへと移行している。</p>
+<p>ちなみに、ここでVC的な視点を持つ者なら「そのプライベートなテスト環境やデータをLLM開発企業にRL用として売れば爆儲けできるのでは？」と考えるだろう。実際に9桁（数億〜数十億円）の買収オファーやデータ提供の打診があったであろうことは想像に難くないが、彼らは独立した評価機関としての信頼性を優先し、この利益相反リスクを断固として拒否している。毒を盛ってから解毒剤を売るようなビジネスモデルに手を出さない彼らの矜持は、素直に賞賛に値する。</p>
+</section>
+<section id="賢さのbar-chartからpareto-frontierへ" class="level2">
+<h2 class="anchored" data-anchor-id="賢さのbar-chartからpareto-frontierへ">「賢さのBar Chart」から「Pareto Frontier」へ</h2>
+<p>かつて、ユーザーも開発者も「どのLLMが一番賢いか」という単一の指標（Intelligence）にしか興味がなかった。しかし、AIコストの最適化がメインストリームとなった現在、その視点は明らかに時代遅れである。OpenAIのNoam Brownが提唱するように、我々が注視すべきはIntelligence単体ではなく、Cost、Speedとのトレードオフが描くPareto Frontierである。</p>
+<p>Podcast内でも強調されているが、現在のフロンティアモデルにおける推論コストの幅はバグっている。例えば、Claude Opus 5.5を最大エフォート（Max）で稼働させた場合のコストは、低エフォート設定の10倍以上に跳ね上がる。GPT Lunaのような軽量モデルと比較すれば、実に100倍以上のコスト差が生まれるのだ。Agenticなタスクにおいては「Effort Levels（推論時のトークン消費量や思考の深さ）」の調整が極めて重要になる。より多くのコスト（と時間）をかければ、モデルのパフォーマンスはScaling Lawに従うように向上する傾向がある。GPT-6.3 AstraやGPT-6.2 Solといったモデル群が台頭する中、ユーザーは「このタスクにいくら払えるか」「どれだけ待てるか」というROIの観点からモデルを動的にルーティングする必要に迫られているのだ。</p>
+<p>また、評価基盤としてのHarness（Stirrupなど）の差異も見逃せない。Intelligence自体には大きく影響しないものの、SpeedやCostの効率にはHarnessの実装アーキテクチャが直結する。</p>
+</section>
+<section id="slopとvibeの定量化そしてsystem-1モデルの台頭" class="level2">
+<h2 class="anchored" data-anchor-id="slopとvibeの定量化そしてsystem-1モデルの台頭">SlopとVibeの定量化、そしてSystem 1モデルの台頭</h2>
+<p>Intelligence Index v5の裏側で、彼らは非常に興味深いサブベンチマークを展開している。その一つがPersonality Benchだ。</p>
+<p>LLMが生成する文章にありがちな「Slop（中身のない冗長な表現や、Simon Willisonが指摘するような無駄なem-dashの多用など）」や、Sycophancy（ユーザーに対する過剰な同調や迎合）を定量化する試みである。興味深いことに、MetaのMuseがこのSlop指標で最高スコア（つまり最もSlopが多い）を叩き出しているという。各社がそれぞれのターゲット層（Instagramの消費者なのか、B2Bのプログラマーなのか）に合わせてモデルの「Vibe」を調整している状況において、この種の定性的な指標を相対評価するフレームワークの存在意義は大きい。</p>
+<p>さらに、Jevといった「Decision Models」向けのDecision Indexも興味深い領域である。これらは複雑な推論を捨て、超高速・超低コストでの分類タスク（System 1的な直感思考）に特化したモデル群を評価するものだ。すべての意思決定をAGIに委ねて数秒待たされるのはUXとして破綻している。用途に応じてSystem 1とSystem 2をシームレスに使い分けるアーキテクチャが、今後のプロダクト開発における標準となることは自明だろう。</p>
+</section>
+<section id="企業向けカスタム評価とoptimaの狙い" class="level2">
+<h2 class="anchored" data-anchor-id="企業向けカスタム評価とoptimaの狙い">企業向けカスタム評価とOptimaの狙い</h2>
+<p>モデルの選択肢が爆発的に増える中、企業が自社のプロダクトにどのモデルを組み込むべきかを汎用ベンチマークだけで決定するのは危険極まりない。自社のSlack履歴、メール、数百のPDFファイルを読み込ませて数週間分のプロジェクトをシミュレーションさせるような、超特化型のSystem Evalsが必要となる。Artificial Analysisが提供するAA-Briefcaseはそのひな形であるが、最終的には各企業が自らのデータで評価を行う必要がある。</p>
+<p>これに応えるべく彼らが展開を急いでいるのが「Optima」というプラットフォームであり、近日公開予定のオープンソースのGateway機能だ。企業は自社のコンテキストやObservabilityツール（Arizeなど）のトレースをOptimaに流し込み、自社専用のカスタムベンチマークを自動生成できる。</p>
+<p>これまで、新しいモデルが出るたびに「なんとなくVibeが良いから」という属人的かつ非科学的な理由（いわゆるTaste Makerへの依存）でモデルを切り替えていた開発者たちにとって、このスケーラブルな評価基盤は福音となるだろう。OpenAI互換のAPI Gatewayを自前で運用し、LiteLLMなどが幾度となくハックされるリスクに怯えながら鍵の管理やトークン消費の監視に疲弊するくらいなら、こうした専門ツールに頼る方がはるかに賢明である。</p>
+</section>
+<section id="物理世界への拡張robotics-labという狂気" class="level2">
+<h2 class="anchored" data-anchor-id="物理世界への拡張robotics-labという狂気">物理世界への拡張：Robotics Labという狂気</h2>
+<p>最後に触れておくべきは、Artificial AnalysisがSF（サンフランシスコ）のオフィスにRobotics Labを構築しているという事実だ。</p>
+<p>ソフトウェア上のLLMの評価だけでも膨大なインフラコストがかかるというのに、なぜわざわざ物理的なロボットアームやCNCマシンを買い込み、Agentic Roboticsの評価に乗り出すのか？答えはシンプルだ。AIの次の主戦場が物理世界（Embodied AI）だからである。</p>
+<p>2025年から2027年にかけて、ロボットは事前にプログラムされた指示に従うだけの機械から、自ら状況を判断し、目的を設定してタスクを実行する自律型Agentic AIへと進化すると予測されている。VLA（Vision-Language-Action）モデルやWorld Modelを搭載したLLMが物理的なツールを操作するようになる未来において、その評価基盤を持たない者は時代遅れとなる。IT（情報技術）とOT（運用技術）の統合が進む中、エラーのリカバリーやタスクの成功率、運用コストを多角的に評価する指標が不可欠になる。</p>
+<p>現時点では、高価なフロンティアモデルが不器用にカボチャを彫ったり、紙に「Hello World」と書いたりするだけの、人間がやった方が100倍速くて安い代物に過ぎない。しかし、かつてのコーディングAIがそうであったように、一度ブレイクスルーが起きれば進化は指数関数的である。彼らがシミュレーションと物理ハードウェアの両面でRoboticsのベンチマーク標準を握ろうとしているのは、極めて理にかなった先行投資と言える。</p>
+</section>
+<section id="評価レイヤーを制する者がaiを制す" class="level2">
+<h2 class="anchored" data-anchor-id="評価レイヤーを制する者がaiを制す">評価レイヤーを制する者がAIを制す</h2>
+<p>Kimi K3.1 ProやDeepSeek-V4.1-Flash-1214のようなオープンウェイトモデルがproprietaryモデルとの性能差を縮め、あるいは食らいついている現状を見ると、AIモデル自体は次第にコモディティ化していく運命にあるように思える。しかし、だからこそ「どのモデルを、どのタスクに、どう使うべきか」を決定する評価・ルーティングのレイヤーが最大の付加価値を生む。</p>
+<p>Artificial Analysisは単なるベンチマークサイトから、AIオーケストレーションの要となるインフラストラクチャ企業へと変貌を遂げつつある。彼らの精緻なインサイトを無視して感覚値でLLMを選定し続ける開発者は、遠からず市場から退場させられるパターンに陥るだろう。</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function() {
+  // Only run on post pages
+  const path = window.location.pathname;
+  if (!path.includes('/posts/')) return;
+
+  // Normalize path for comparison (remove trailing slash, ensure index.html)
+  function normalizePath(p) {
+    p = p.replace(/\/$/, '');
+    if (!p.endsWith('.html')) p += '/index.html';
+    return p;
+  }
+
+  const currentNorm = normalizePath(path);
+
+  // Determine the base URL (handles both root and subdirectory deployments)
+  const base = document.querySelector('meta[name="quarto:offset"]');
+  const baseUrl = base ? base.content : '../..';
+
+  Promise.all([
+    fetch(baseUrl + '/listings.json').then(r => r.json()),
+    fetch(baseUrl + '/search.json').then(r => r.json())
+  ]).then(([listings, searchData]) => {
+    const items = listings[0].items;
+
+    // Build a title lookup from search.json (only top-level entries with no section)
+    const titleMap = {};
+    searchData.forEach(entry => {
+      if (!entry.section) {
+        titleMap[normalizePath('/' + entry.href)] = entry.title;
+      }
+    });
+
+    // Find current post index
+    const currentIndex = items.findIndex(item => normalizePath(item) === currentNorm);
+    if (currentIndex === -1) return;
+
+    // In listings.json, items are newest-first.
+    // "Next" = newer post (index - 1), "Previous" = older post (index + 1)
+    const newerItem = currentIndex > 0 ? items[currentIndex - 1] : null;
+    const olderItem = currentIndex < items.length - 1 ? items[currentIndex + 1] : null;
+
+    if (!newerItem && !olderItem) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'post-nav';
+    nav.setAttribute('aria-label', 'Post navigation');
+
+    const olderTitle = olderItem ? (titleMap[normalizePath(olderItem)] || 'Previous post') : '';
+    const newerTitle = newerItem ? (titleMap[normalizePath(newerItem)] || 'Next post') : '';
+
+    nav.innerHTML =
+      '<div class="post-nav-item post-nav-older">' +
+        (olderItem
+          ? '<a href="' + baseUrl + olderItem + '">' +
+              '<span class="post-nav-label">&larr; Previous</span>' +
+              '<span class="post-nav-title">' + olderTitle + '</span>' +
+            '</a>'
+          : '') +
+      '</div>' +
+      '<div class="post-nav-item post-nav-newer">' +
+        (newerItem
+          ? '<a href="' + baseUrl + newerItem + '">' +
+              '<span class="post-nav-label">Next &rarr;</span>' +
+              '<span class="post-nav-title">' + newerTitle + '</span>' +
+            '</a>'
+          : '') +
+      '</div>';
+
+    // Insert before the closing </div> of #content
+    const content = document.getElementById('quarto-document-content');
+    if (content) {
+      content.appendChild(nav);
+    }
+  }).catch(function(err) {
+    console.warn('Post navigation failed to load:', err);
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jiwasawa\.github\.io\/blog_jp");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

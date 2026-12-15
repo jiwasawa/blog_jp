@@ -10,7 +10,20 @@
 <atom:link href="https://jiwasawa.github.io/blog_jp/index.xml" rel="self" type="application/rss+xml"/>
 <description>機械学習・AIに関する話題を中心に書いています。</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Artificial Analysis v5が突きつけるパブリックベンチマークの限界と、Agentic AIの現実</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/</link>
+  <description><![CDATA[ Artificial Analysis v5の登場は、パブリックベンチマークの限界を露呈させ、AI評価のプライベート化、コスト・スピードを考慮したPareto Frontierへの注目、System 1モデルの台頭、そして物理世界におけるAgentic Roboticsの評価基盤構築という、AI開発と評価の新たなパラダイムシフトを浮き彫りにする。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <category>Latent Space Podcasts</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/</guid>
+  <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/202612141055.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
+</item>
 <item>
   <title>Alexandr Wang: Meta「Muse」の狂気と合理性</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
@@ -118,19 +131,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/</guid>
   <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/202611271245.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
-</item>
-<item>
-  <title>Naveen Rao: エネルギー律速時代におけるUnconventional AIの逆襲</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/unconventional-ai-rao/</link>
-  <description><![CDATA[ Naveen Rao氏が語る、エネルギー律速時代におけるVon Neumannアーキテクチャの限界と、Unconventional AIによるAIハードウェアの非連続的進化とビジネスモデルの転換。 ]]></description>
-  <category>LLM</category>
-  <category>AI</category>
-  <category>Podcast</category>
-  <category>SemiAnalysis</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/unconventional-ai-rao/</guid>
-  <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/unconventional-ai-rao/202611261633.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 </channel>
 </rss>
