@@ -10,7 +10,31 @@
 <atom:link href="https://jiwasawa.github.io/blog_jp/index.xml" rel="self" type="application/rss+xml"/>
 <description>機械学習・AIに関する話題を中心に書いています。</description>
 <generator>quarto-1.8.27</generator>
-<lastBuildDate>Thu, 10 Dec 2026 15:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 15:00:00 GMT</lastBuildDate>
+<item>
+  <title>Artificial Analysis v5が突きつけるパブリックベンチマークの限界と、Agentic AIの現実</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/</link>
+  <description><![CDATA[ Artificial Analysis v5の登場は、パブリックベンチマークの限界を露呈させ、AI評価のプライベート化、コスト・スピードを考慮したPareto Frontierへの注目、System 1モデルの台頭、そして物理世界におけるAgentic Roboticsの評価基盤構築という、AI開発と評価の新たなパラダイムシフトを浮き彫りにする。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/</guid>
+  <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/202612141055.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Alexandr Wang: Meta「Muse」の狂気と合理性</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/alexandr-wang-muse/</link>
+  <description><![CDATA[ MetaのPersonal Superintelligence構想を具現化したAIエージェントMuseがいかにして誕生し、コーディングエージェント市場を無視して消費者向けAIで業界の常識を覆したのか、Scale AI買収の舞台裏と共に事業戦略と組織論を分析する。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/alexandr-wang-muse/</guid>
+  <pubDate>Sat, 12 Dec 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/alexandr-wang-muse/202612141050.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Anthropic Model 7のアライメントリスク評価：no-CoT能力の飛躍と次世代AIの安全性</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
@@ -106,31 +130,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/</guid>
   <pubDate>Thu, 26 Nov 2026 15:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/202611271245.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>Naveen Rao: エネルギー律速時代におけるUnconventional AIの逆襲</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/unconventional-ai-rao/</link>
-  <description><![CDATA[ Naveen Rao氏が語る、エネルギー律速時代におけるVon Neumannアーキテクチャの限界と、Unconventional AIによるAIハードウェアの非連続的進化とビジネスモデルの転換。 ]]></description>
-  <category>LLM</category>
-  <category>AI</category>
-  <category>Podcast</category>
-  <category>SemiAnalysis</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/unconventional-ai-rao/</guid>
-  <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/unconventional-ai-rao/202611261633.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>評価こそが新しい仕様である：Terminal-BenchとHarborに学ぶAIエージェント評価の設計と運用</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/terminal-bench-2026-alex-ryan/</link>
-  <description><![CDATA[ Stanford CS329ZにおけるAlex Shaw・Ryan Martenのゲスト講義をもとに、AIエージェント評価の考え方、Terminal-BenchとHarborによるタスク設計、検証器、報酬ハッキング対策、ベンチマーク運用の原則を解説します。 ]]></description>
-  <category>AI</category>
-  <category>LLM</category>
-  <category>Benchmark</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/terminal-bench-2026-alex-ryan/</guid>
-  <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/terminal-bench-2026-alex-ryan/202611241059.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
