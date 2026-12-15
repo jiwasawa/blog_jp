@@ -3,7 +3,7 @@ title: "Artificial Analysis v5が突きつけるパブリックベンチマー�
 description: "Artificial Analysis v5の登場は、パブリックベンチマークの限界を露呈させ、AI評価のプライベート化、コスト・スピードを考慮したPareto Frontierへの注目、System 1モデルの台頭、そして物理世界におけるAgentic Roboticsの評価基盤構築という、AI開発と評価の新たなパラダイムシフトを浮き彫りにする。"
 author: "Junichiro Iwasawa"
 date: "2026-12-15"
-categories: [LLM, AI, Podcast, Latent Space Podcast]
+categories: [LLM, AI, Podcast, Latent Space Podcast, Benchmark]
 image: 202612141055.jpg
 ---
 
