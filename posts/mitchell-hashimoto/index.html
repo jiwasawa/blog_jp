@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Junichiro Iwasawa">
+<meta name="description" content="HashiCorp創業者Mitchell HashimotoがAI時代における「AI Psychosis」に警鐘を鳴らし、First Principlesへの回帰とRexによる次世代ターミナルのアーキテクチャで人間の判断力の重要性を説く。">
+
+<title>AI Psychosisと次世代ターミナルのアーキテクチャ：Mitchell Hashimotoが語る「人間の判断力」の逆襲</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8BXHXPDSCJ"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8BXHXPDSCJ', { 'anonymize_ip': true});
+</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="AI Psychosisと次世代ターミナルのアーキテクチャ：Mitchell Hashimotoが語る「人間の判断力」の逆襲 – miscellaneous notes">
+<meta property="og:description" content="HashiCorp創業者Mitchell HashimotoがAI時代における「AI Psychosis」に警鐘を鳴らし、First Principlesへの回帰とRexによる次世代ターミナルのアーキテクチャで人間の判断力の重要性を説く。">
+<meta property="og:image" content="https://jiwasawa.github.io/blog_jp/posts/mitchell-hashimoto/202612221552.jpg">
+<meta property="og:site_name" content="miscellaneous notes">
+<meta property="og:image:height" content="600">
+<meta property="og:image:width" content="600">
+<meta name="twitter:title" content="AI Psychosisと次世代ターミナルのアーキテクチャ：Mitchell Hashimotoが語る「人間の判断力」の逆襲 – miscellaneous notes">
+<meta name="twitter:description" content="HashiCorp創業者Mitchell HashimotoがAI時代における「AI Psychosis」に警鐘を鳴らし、First Principlesへの回帰とRexによる次世代ターミナルのアーキテクチャで人間の判断力の重要性を説く。">
+<meta name="twitter:image" content="https://jiwasawa.github.io/blog_jp/posts/mitchell-hashimoto/202612221552.jpg">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="ウェブサイト">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">miscellaneous notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Junichiro Iwasawa</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/jiwasawa"> <i class="bi bi-twitter" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/junichiro-iwasawa-875b37130/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jiwasawa"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">AI Psychosisと次世代ターミナルのアーキテクチャ：Mitchell Hashimotoが語る「人間の判断力」の逆襲</h1>
+                  <div>
+        <div class="description">
+          HashiCorp創業者Mitchell HashimotoがAI時代における「AI Psychosis」に警鐘を鳴らし、First Principlesへの回帰とRexによる次世代ターミナルのアーキテクチャで人間の判断力の重要性を説く。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">LLM</div>
+                <div class="quarto-category">AI</div>
+                <div class="quarto-category">Podcast</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p>Junichiro Iwasawa </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">公開</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">2026年12月22日</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+<p>HashiCorpの共同創業者であり、現在は第一線のIndividual Contributorとして現場に復帰したMitchell Hashimotoが、<a href="https://youtu.be/qHrXR1KYVjg?si=6cX4IEk9doVEmfD0">Ryan Petermanのpodcast</a>に出演し、非常に示唆に富む議論を展開した。</p>
+<p>インフラストラクチャの世界においてTerraformなどのエコシステムを牽引してきた彼が、今情熱を注いでいるのはGhosttyとRexというターミナル領域のプロダクトである。AIがソフトウェア開発のあり方を根底から覆し、コードを書かないエンジニアが台頭する昨今において、「なぜ今更ターミナルなのか」「なぜ自らの手でコードのチューニングにこだわるのか」という疑問を抱く人も多いだろう。</p>
+<p>しかし、彼の口から語られたのは、LLMの徹底的な自動化ワークフロー（AI Software Factory）の構築手法と、それと相反するように見えるFirst Principles（第一原理）への回帰、そして「AI Psychosis」とも呼ぶべき業界の病理に対する鋭い警鐘であった。</p>
+<p>一見するとニッチなターミナル開発の裏側に潜む深遠なアーキテクチャ論と、AI時代におけるソフトウェアエンジニアリングの生存戦略について、<a href="https://youtu.be/qHrXR1KYVjg?si=6cX4IEk9doVEmfD0">本podcastの内容</a>を元に深く分析していく。</p>
+<section id="ai-software-factoryとai-psychosisの蔓延" class="level2">
+<h2 class="anchored" data-anchor-id="ai-software-factoryとai-psychosisの蔓延">AI Software Factoryと「AI Psychosis」の蔓延</h2>
+<p>現在のMitchell Hashimotoは、コードを書く量も読む量も劇的に減っているという。彼自身が構築したオーケストレーションシステムの上で、FableやOpusといった最新のLLMがエージェントとして常時数十個稼働しており、Mac OS、Windows、Linux、FreeBSDなどのマルチプラットフォームのサーバー群にタスクを自動でディスパッチしている。</p>
+<p>彼のAIワークフローは極めて実践的だ。LLMに計画を立案させ、それを「人間がレビュー可能な単位」である100以上のタスクに分割する。並行してベンチマークやファイル編集を実行し、人間（Mitchell）がタスクを承認すると、別のAIエージェントが敵対的レビュー（Adversarial Review）を行い、問題がなければコミットしてPRを作成する。これはまさにソフトウェア開発の「工場化」である。</p>
+<p>しかし、彼がすべてのコードをLLMに盲信しているかというと、答えは明確に「No」だ。彼はレビュー対象のコード境界を「仕様が明確でテストによる検証が可能かどうか」で厳格に引いている。たとえば、Rexの中でLibghostty（Ghosttyのバックエンド）を呼び出すための大量のSwiftバインディングコードについては、LLMが書いたものを「ほぼ全く読んでいない」という。テストスイートという絶対的な検証システムが存在し、他ターミナルとの挙動の一致が確認できれば十分だからだ。</p>
+<p>一方で、Libghosttyのような低レイヤーのビルディングブロックに関しては、依然としてすべてのコードを人間がレビューしている。そして興味深いことに、AI hype（AI過信層）が聞きたがらない事実として、「LLMが書いた低レイヤーのコードをレビューすると、論理的なバグやアーキテクチャ上の問題を見つけるヒット率はほぼ100%である」と彼は断言する。</p>
+<p>今日のLLMは技術的な知識量という点では「非常にシニアなエンジニア」に匹敵する。しかし、彼らに欠けているのは「共感力（Empathy）」だという。問題を与えれば解決はするが、その解決策が「ユーザーにとって使い心地が良いか」「設定が複雑になりすぎていないか」といった、グレーゾーンのトレードオフを考慮する能力が著しく低い。MITを首席で卒業した学術的エリートが、ユーザーの機微を理解できないまま不格好なUIを実装してしまう現象と全く同じである。</p>
+<p>ここで彼が指摘するのが、今日のテック業界に蔓延する「AI Psychosis」という病理である。</p>
+<p>AIを使えば、とりあえず「動くもの（Outcomes）」を作ることは驚くほど簡単になった。その結果、多くの企業が判断力のキャリブレーションを失い、UIやUXの美しさ、ソフトウェアとしての手触りを無視した「Demo slop（デモ用の粗製濫造品）」を平気で世に出すようになってしまった。Mean Time To Recovery（平均復旧時間）ばかりを重視し、バグってもすぐ直せばいいという短絡的な思考に陥り、Mean Time Between Failures（平均故障間隔）やソフトウェアの卓越性を追求する姿勢を放棄している。</p>
+<blockquote class="blockquote">
+<p>“The pursuit of excellence doesn’t need justification.” （卓越性の追求に正当化など必要ない）</p>
+</blockquote>
+<p>かつて、美しく心地よいソフトウェアを作っていた優秀なエンジニアたちでさえ、AI Psychosisに陥り、使っていて全く楽しくないユーティリティを量産している。Outcomes（結果）を出すことと、継続的に優れたソフトウェアを生み出すOutcome Machines（結果を生み出すシステムや文化）を構築することは同義ではない。Mitchell Hashimotoが警鐘を鳴らすのは、この「人間の判断力」の喪失である。</p>
+</section>
+<section id="ターミナルの再定義ghosttyとrexが壊すレガシーの壁" class="level2">
+<h2 class="anchored" data-anchor-id="ターミナルの再定義ghosttyとrexが壊すレガシーの壁">ターミナルの再定義：GhosttyとRexが壊すレガシーの壁</h2>
+<p>では、卓越性を追求する彼がなぜ今「ターミナル」に熱中しているのか。それは、我々が毎日使っているターミナルの裏側が、信じられないほどのレガシーと層（Layers）の負債で構築されているからだ。</p>
+<p>普段、我々がSSHコマンドを叩いてTmuxを起動したとき、裏側で何が起きているかご存知だろうか。</p>
+<ol type="1">
+<li>ローカルマシンのTerminalが起動する（レンダリングエンジン）</li>
+<li>TerminalがローカルのShellを起動する</li>
+<li>TerminalとShellの間に「PTY（Pseudo-terminal）」が生成される</li>
+<li>ローカルのShell上でSSHプロセスを実行する</li>
+<li>SSHがネットワーク越しにリモートマシンのPTYを生成する</li>
+<li>リモートのPTYがリモートのShellを起動する</li>
+<li>リモートのShell上でTmuxプロセスを実行する</li>
+<li>Tmuxが各ペインごとに新たなPTYを生成し、それぞれの中でさらにShellを起動する</li>
+</ol>
+<p>単に文字を入力して画面に出力するだけで、OSのカーネル機能、ネットワーク、マルチプレクサをまたいだ6〜7つものLayerを経由しているのである。</p>
+<p>中でも特筆すべきは「PTY（擬似ターミナル）」の存在だ。単なるパイプ（入出力のストリーム）と異なり、PTYはカーネルレベルで特殊な処理を行う。たとえば、プログラムが<code>\n</code>（Newline）を送信すると、OSが勝手に<code>\r\n</code>（Carriage Return + Newline）に書き換えたり、ユーザーが<code>Ctrl+C</code>を押すと、ターミナルからのバイト列をプログラムに直接渡すのではなく、OSがそれを傍受してSIGINT（割り込みシグナル）に変換したりする。何十年も前に作られたこれらの暗黙の前提に、現代のあらゆるCLIプログラムが依存しているのだ。</p>
+<p>Ghosttyは、この複雑なエコシステムの中で「純粋なターミナルエミュレータ」として究極のパフォーマンスを追求したプロダクトである。Mitchell Hashimotoは、Ghosttyの開発において「全体を底上げする」ボトルネックを発見した。Mac OSとLinuxのカーネルにおいて、PTYからのデータ読み取りバッファをいくら大きく確保しても、OS側が頑なに「1024 byte」のチャンク単位でしかデータを渡さないという仕様である。</p>
+<p>ユーザースペースからカーネルへのシステムコール（read）は非常にコストが高い。彼は最適なデータ構造、ビジーループのタイミング、スレッド間のメッセージングを綿密にチューニングすることで、この1024 byteの呪縛によるオーバーヘッドを完全に無効化し、ターミナルの処理速度を一挙に2倍（100%の向上）に引き上げることに成功した。AIに頼らず、人間の執念とFirst Principlesの理解によってエコシステム全体に貢献した美しい事例である。</p>
+<p>一方、現在ベータ版として開発中のRexは、この狂ったLayer構造そのものを破壊する「次世代ターミナル」である。</p>
+<p>Rexはターミナルエミュレータとマルチプレクサ（Tmuxなど）を一つのネイティブアプリに統合し、独自のバックエンドサーバーを介して通信を行う。最も革新的なのは、SSHやPTYを極力介さずに「独自バイナリプロトコル」でリモートサーバーと直接ネットワーク接続を確立する点だ。</p>
+<p>これによりLayerは7層から一気に3層程度まで圧縮される。直接接続しているため、Rexは送られてくるデータがローカルマシンのものか、リモートマシンのものかをメタデータとして完全に把握している。 podcast内で言及された驚異的なデモ——リモートサーバーでWebサーバーを立ち上げた際、ターミナル上に表示された <code>localhost:8080</code> のリンクをダブルクリックするだけで、何の設定もなくローカルマシンのブラウザで即座にそのページが開く——という魔法のような機能は、このLayer構造の破壊によって実現されている。</p>
+<p>SSHのポートフォワーディング（<code>-R</code> オプション等）を手動で設定しなくても、Rexのプロトコルが自動的にリバースプロキシを構成し、ローカルとリモートの境界をシームレスに繋いでしまうのだ。Kitty graphics protocolのような大容量の画像転送においても、ネットワーク帯域が厳しい場合はプロトコル側で画像を間引くといった動的な制御が可能になる。</p>
+</section>
+<section id="first-principlesとmacro-vs-microのキャリア論" class="level2">
+<h2 class="anchored" data-anchor-id="first-principlesとmacro-vs-microのキャリア論">First Principlesと「Macro vs Micro」のキャリア論</h2>
+<p>LLMが驚異的なスピードでコードを生成し、ZigやRust、Odinといったプログラミング言語の選択すら「大した問題ではなくなった（AIが学習データを元に容易に移植・生成できるため）」と語るMitchell Hashimotoだが、若手エンジニアに対するアドバイスとして、彼は二つのことを強調している。</p>
+<ol type="1">
+<li>AI（エージェント群）を使いこなす圧倒的なスキルを身につけること</li>
+<li><strong>First Principles（第一原理：コンピュータ、OS、ネットワークの仕組み）を深く理解すること</strong></li>
+</ol>
+<p>コードを書く作業自体がコモディティ化しつつあるのに、なぜコンピュータサイエンスの基礎が必要なのか？ その答えこそが、Rexの <code>localhost</code> リバースプロキシの実装に表れている。</p>
+<p>抽象化された高レイヤー（Webサイトなど）の動作を見たとき、First Principlesを理解している人間は「それが魔法ではなく、背後のOSやネットワークの配管（Plumbing）をどう制御すれば実現できるか」を瞬時に見抜くことができる。コードを自分自身で一行も書かなかったとしても、「このアーキテクチャにすれば、あの機能は確実に実現できる」という確信を持ってAIに指示を出し、プロダクトの方向性を決定づけることができる。基礎を知らなければ、AIが出力するDemo slopを前に「こんなものか」と妥協するか、無限のトライアンドエラーに陥るしかない。</p>
+<p>彼は自身のキャリアとエンジニアリングの哲学を、かつて熱中したビデオゲーム『Starcraft』の「Micro（個別のユニット操作）」と「Macro（大局的な戦略・リソース管理）」の概念に例えている。</p>
+<p>AIは現在、すべての開発者を強制的に「マネージャー（Macro担当）」に押し上げようとしている。細かなタイピングや構文エラーの修正（Micro）をAIに委譲し、人間はアーキテクチャのトレードオフやユーザー体験の設計というMacroの判断に集中せざるを得なくなっているのだ。悪いマネージャーが部下をマイクロマネジメントして組織を崩壊させるように、AIエージェントの使い方が下手な開発者は、プロンプトの微調整に終始して大きなOutcomesを生み出せない。</p>
+<p>Mitchell HashimotoがHashiCorpの経営層からICに降りたのも、VCから再び資金調達をしてRexを立ち上げたのも、すべてはこの「卓越したOutcome Machines」を作るためである。良質なVCは耳障りの良いことだけを言うSycophant（イエスマン）ではなく、ビジネスの観点から厳しい壁打ち相手になってくれる。また、Anthropicが従業員に莫大なリターンをもたらしたように、VCモデルはともに働く仲間に人生を変えるレベルの経済的成功を提供する最強の手段でもあるからだ。</p>
+</section>
+<section id="結論ai時代における人間の証明" class="level2">
+<h2 class="anchored" data-anchor-id="結論ai時代における人間の証明">結論：AI時代における人間の証明</h2>
+<p>AIはコードを書き、バグを直し、驚くべき速度でタスクを消化する。しかし、それが「使う人間にとって心地よいか」「システムの深層で無駄なボトルネックを生んでいないか」を判断し、時に狂気とも言える執念で1024 byteの制限と戦うのは、依然として人間の役割である。</p>
+<p>GitHubが度重なるダウンタイムを起こすことに業を煮やし、セルフホストのインフラへ移行しようとする彼の姿勢も、「ツールに振り回されず、仕事へのコントロールを取り戻す」という一貫した哲学の表れだ。</p>
+<p>AI Psychosisが蔓延し、誰もが「動けばいい」という妥協に流されがちな今こそ、First Principlesへの深い理解と、ソフトウェアの美学に対する審美眼が問われている。Mitchell Hashimotoの歩みと彼が作り出す次世代ターミナルは、LLMという強大なツールを前にして、我々エンジニアがどこに魂を宿すべきかを如実に教えてくれている。</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function() {
+  // Only run on post pages
+  const path = window.location.pathname;
+  if (!path.includes('/posts/')) return;
+
+  // Normalize path for comparison (remove trailing slash, ensure index.html)
+  function normalizePath(p) {
+    p = p.replace(/\/$/, '');
+    if (!p.endsWith('.html')) p += '/index.html';
+    return p;
+  }
+
+  const currentNorm = normalizePath(path);
+
+  // Determine the base URL (handles both root and subdirectory deployments)
+  const base = document.querySelector('meta[name="quarto:offset"]');
+  const baseUrl = base ? base.content : '../..';
+
+  Promise.all([
+    fetch(baseUrl + '/listings.json').then(r => r.json()),
+    fetch(baseUrl + '/search.json').then(r => r.json())
+  ]).then(([listings, searchData]) => {
+    const items = listings[0].items;
+
+    // Build a title lookup from search.json (only top-level entries with no section)
+    const titleMap = {};
+    searchData.forEach(entry => {
+      if (!entry.section) {
+        titleMap[normalizePath('/' + entry.href)] = entry.title;
+      }
+    });
+
+    // Find current post index
+    const currentIndex = items.findIndex(item => normalizePath(item) === currentNorm);
+    if (currentIndex === -1) return;
+
+    // In listings.json, items are newest-first.
+    // "Next" = newer post (index - 1), "Previous" = older post (index + 1)
+    const newerItem = currentIndex > 0 ? items[currentIndex - 1] : null;
+    const olderItem = currentIndex < items.length - 1 ? items[currentIndex + 1] : null;
+
+    if (!newerItem && !olderItem) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'post-nav';
+    nav.setAttribute('aria-label', 'Post navigation');
+
+    const olderTitle = olderItem ? (titleMap[normalizePath(olderItem)] || 'Previous post') : '';
+    const newerTitle = newerItem ? (titleMap[normalizePath(newerItem)] || 'Next post') : '';
+
+    nav.innerHTML =
+      '<div class="post-nav-item post-nav-older">' +
+        (olderItem
+          ? '<a href="' + baseUrl + olderItem + '">' +
+              '<span class="post-nav-label">&larr; Previous</span>' +
+              '<span class="post-nav-title">' + olderTitle + '</span>' +
+            '</a>'
+          : '') +
+      '</div>' +
+      '<div class="post-nav-item post-nav-newer">' +
+        (newerItem
+          ? '<a href="' + baseUrl + newerItem + '">' +
+              '<span class="post-nav-label">Next &rarr;</span>' +
+              '<span class="post-nav-title">' + newerTitle + '</span>' +
+            '</a>'
+          : '') +
+      '</div>';
+
+    // Insert before the closing </div> of #content
+    const content = document.getElementById('quarto-document-content');
+    if (content) {
+      content.appendChild(nav);
+    }
+  }).catch(function(err) {
+    console.warn('Post navigation failed to load:', err);
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jiwasawa\.github\.io\/blog_jp");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

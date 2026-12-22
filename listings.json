@@ -2,10 +2,12 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/mitchell-hashimoto/index.html",
+      "/posts/harbor-manifest/index.html",
       "/posts/artificial-analysis-v5/index.html",
       "/posts/alexandr-wang-muse/index.html",
-      "/posts/lean-for-ml-researchers/index.html",
       "/posts/alignment-updates-anthropic/index.html",
+      "/posts/lean-for-ml-researchers/index.html",
       "/posts/cognition-scott-wu/index.html",
       "/posts/g2i-gabe/index.html",
       "/posts/interconnects-nathan-florian-202611/index.html",
@@ -102,8 +104,8 @@
       "/posts/hot-mess-of-ai/index.html",
       "/posts/kimi-k-2-5-tech/index.html",
       "/posts/opsd-on-policy-self-distillation/index.html",
-      "/posts/continual-learning-wolfe/index.html",
       "/posts/terminal-bench-2/index.html",
+      "/posts/continual-learning-wolfe/index.html",
       "/posts/vercel-malte/index.html",
       "/posts/ttt-discovery/index.html",
       "/posts/minimax-m2-1-post-training/index.html",
