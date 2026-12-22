@@ -10,7 +10,20 @@
 <atom:link href="https://jiwasawa.github.io/blog_jp/index.xml" rel="self" type="application/rss+xml"/>
 <description>機械学習・AIに関する話題を中心に書いています。</description>
 <generator>quarto-1.11.10</generator>
-<lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Neil Movva：Sail Research創業者が語る次世代Inferenceの戦い</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/neil-movva/</link>
+  <description><![CDATA[ Sail Research創業者が語るAI Compute市場、そして次世代Inference市場の再編およびそこに潜むチャンスを分析する。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <category>Unsupervised Learning Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/neil-movva/</guid>
+  <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/neil-movva/202612222246.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
+</item>
 <item>
   <title>AI Psychosisと次世代ターミナルのアーキテクチャ：Mitchell Hashimotoが語る「人間の判断力」の逆襲</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
@@ -120,19 +133,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/interconnects-nathan-florian-202611/</guid>
   <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/interconnects-nathan-florian-202611/202612052238.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
-</item>
-<item>
-  <title>Florian Brand: AIベンチマークの虚像とEvals Industrial Complexの真実</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/</link>
-  <description><![CDATA[ Florian Brand氏へのインタビューを通して、AIベンチマークのスコアがモデルの真の知能を測っていない実態や、「Evals Industrial Complex」に潜む利益相反、そしてプロダクト開発者が真の視座を持つべき点を分析する。 ]]></description>
-  <category>LLM</category>
-  <category>AI</category>
-  <category>Podcast</category>
-  <category>Benchmark</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/</guid>
-  <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/202612021103.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 </channel>
 </rss>
