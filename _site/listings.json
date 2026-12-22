@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/mitchell-hashimoto/index.html",
+      "/posts/harbor-manifest/index.html",
       "/posts/artificial-analysis-v5/index.html",
       "/posts/alexandr-wang-muse/index.html",
       "/posts/alignment-updates-anthropic/index.html",

@@ -10,7 +10,32 @@
 <atom:link href="https://jiwasawa.github.io/blog_jp/index.xml" rel="self" type="application/rss+xml"/>
 <description>機械学習・AIに関する話題を中心に書いています。</description>
 <generator>quarto-1.8.27</generator>
-<lastBuildDate>Sun, 13 Dec 2026 15:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 15:00:00 GMT</lastBuildDate>
+<item>
+  <title>AI Psychosisと次世代ターミナルのアーキテクチャ：Mitchell Hashimotoが語る「人間の判断力」の逆襲</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/mitchell-hashimoto/</link>
+  <description><![CDATA[ HashiCorp創業者Mitchell HashimotoがAI時代における「AI Psychosis」に警鐘を鳴らし、First Principlesへの回帰とRexによる次世代ターミナルのアーキテクチャで人間の判断力の重要性を説く。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/mitchell-hashimoto/</guid>
+  <pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/mitchell-hashimoto/202612221552.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Harbor: ソフトウェア実装の終焉とEval-Driven Developmentの台頭</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/harbor-manifest/</link>
+  <description><![CDATA[ AIエージェントの評価フレームワークHarborを開発したManifest社が提唱するEval-Driven Developmentは、ソフトウェア開発の主戦場を「実装」から「結果の定義と検証」へとシフトさせ、AI時代の競争優位性を握る鍵となる。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <category>Latent Space Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/harbor-manifest/</guid>
+  <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/harbor-manifest/202612221600.jpg" medium="image" type="image/jpeg"/>
+</item>
 <item>
   <title>Artificial Analysis v5が突きつけるパブリックベンチマークの限界と、Agentic AIの現実</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
@@ -19,8 +44,10 @@
   <category>LLM</category>
   <category>AI</category>
   <category>Podcast</category>
+  <category>Latent Space Podcast</category>
+  <category>Benchmark</category>
   <guid>https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/</guid>
-  <pubDate>Sun, 13 Dec 2026 15:00:00 GMT</pubDate>
+  <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/artificial-analysis-v5/202612141055.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -106,30 +133,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/</guid>
   <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/florian-brand-evals/202612021103.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>Will DePue: 23歳の異端児が語るフロンティアAIの現在地と、OpenAIのADHD的カルチャー</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/will-depue/</link>
-  <description><![CDATA[ 23歳の異端児Will DePueが語る、OpenAIのADHD的カルチャーとAnthropicの対比、AIの意識、資本主義のデータ覇権、そしてクリエイティブ産業への衝撃から「Slow Zone」という未来像まで、フロンティアAIの現在地を赤裸々に分析する。 ]]></description>
-  <category>LLM</category>
-  <category>AI</category>
-  <category>Podcast</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/will-depue/</guid>
-  <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/will-depue/202612010934.jpg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>DHH: macOSとWindowsの終焉、あるいはエージェントネイティブOS「Omarchy」が示すハッカーカルチャーの復権</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/</link>
-  <description><![CDATA[ David Heinemeier Hansson (DHH) が語る、GUIの終焉とAIエージェント時代におけるOmarchy OSの優位性、そしてハッカーカルチャーの復権についての考察。 ]]></description>
-  <category>LLM</category>
-  <category>AI</category>
-  <category>Podcast</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/</guid>
-  <pubDate>Thu, 26 Nov 2026 15:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/dhh-a16z/202611271245.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>
