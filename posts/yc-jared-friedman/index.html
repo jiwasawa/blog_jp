@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Junichiro Iwasawa">
+<meta name="description" content="AIネイティブ企業へと変貌を遂げたYCが、AIによる開発速度の爆発、エージェント経済の台頭、そしてHard Techへの回帰というAI時代の新たな現実と、実行力こそが唯一最大のMoatであることを解説する。">
+
+<title>Jared Friedman: YCが体現する「AIネイティブ企業」のリアル</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-294c318918178e6644cc5b7826cf49fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8BXHXPDSCJ"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8BXHXPDSCJ', { 'anonymize_ip': true});
+</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Jared Friedman: YCが体現する「AIネイティブ企業」のリアル – miscellaneous notes">
+<meta property="og:description" content="AIネイティブ企業へと変貌を遂げたYCが、AIによる開発速度の爆発、エージェント経済の台頭、そしてHard Techへの回帰というAI時代の新たな現実と、実行力こそが唯一最大のMoatであることを解説する。">
+<meta property="og:image" content="https://jiwasawa.github.io/blog_jp/posts/yc-jared-friedman/202612241420.jpg">
+<meta property="og:site_name" content="miscellaneous notes">
+<meta property="og:image:height" content="600">
+<meta property="og:image:width" content="600">
+<meta name="twitter:title" content="Jared Friedman: YCが体現する「AIネイティブ企業」のリアル – miscellaneous notes">
+<meta name="twitter:description" content="AIネイティブ企業へと変貌を遂げたYCが、AIによる開発速度の爆発、エージェント経済の台頭、そしてHard Techへの回帰というAI時代の新たな現実と、実行力こそが唯一最大のMoatであることを解説する。">
+<meta name="twitter:image" content="https://jiwasawa.github.io/blog_jp/posts/yc-jared-friedman/202612241420.jpg">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="ウェブサイト">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">miscellaneous notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Junichiro Iwasawa</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/jiwasawa"> <i class="bi bi-twitter" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/junichiro-iwasawa-875b37130/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jiwasawa"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Jared Friedman: YCが体現する「AIネイティブ企業」のリアル</h1>
+                  <div>
+        <div class="description">
+          AIネイティブ企業へと変貌を遂げたYCが、AIによる開発速度の爆発、エージェント経済の台頭、そしてHard Techへの回帰というAI時代の新たな現実と、実行力こそが唯一最大のMoatであることを解説する。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">LLM</div>
+                <div class="quarto-category">AI</div>
+                <div class="quarto-category">Podcast</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">作者</div>
+      <div class="quarto-title-meta-contents">
+               <p>Junichiro Iwasawa </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">公開</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">2026年12月24日</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+<p>シリコンバレーの頂点に君臨するアクセラレーター、YC（Y Combinator）が、密かに自らを「AIネイティブなソフトウェア企業」へと作り変えつつある。</p>
+<p>先日、<a href="https://youtu.be/Jb9useQG_TE?si=RI7VnoKdCorNcJpP">Latent Spaceのpodcast</a>にYCのパートナーであるJared Friedmanが出演し、彼らが直面しているパラダイムシフトの全貌を語った。事の発端は、彼がX（旧Twitter）に投稿した一枚のグラフだ。2007年にPaul GrahamがHacker Newsの最初のコードを書いて以来、YCが20年かけて積み上げてきたコードベースは約100万行。しかし、2026年初頭からわずか9ヶ月の間に、その数は一気に400万行を突破し、指数関数的なスパイクを描いた。</p>
+<p>インターネット上の有象無象は「AIが吐き出しただけのスロップ（Slop）だ」「人間のぽっちゃりした指でタイピングされていないコードなど本物のソフトウェアではない」と嘲笑したが、Jared Friedmanは意に介さない。なぜなら、数年後にはほぼすべてのソフトウェアがAIによって書かれるようになり、手打ちコード至上主義は時代遅れのノスタルジーとして一掃されるのが目に見えているからだ。</p>
+<p>本稿では、単なるVCから巨大なAIソフトウェア企業へと変貌を遂げたYCの内部事情と、同氏が語った次世代スタートアップの異常な成長曲線、そして「エージェント経済」という未踏のフロンティアについて深く分析していく。</p>
+<section id="投資家からソフトウェアビルダーへの回帰" class="level2">
+<h2 class="anchored" data-anchor-id="投資家からソフトウェアビルダーへの回帰">投資家から「ソフトウェア・ビルダー」への回帰</h2>
+<p>そもそも、なぜVCであるYCが400万行ものコードを書く必要があるのか。</p>
+<p>かつてYCは、応募管理から始まり、Gary Tanが手打ちで作った創業者向けSNS「Bookface」、そして「Work at a Startup」や「Co-founder Matching」といった数々のプロダクトを小規模なチームで運用してきた。長年、エンジニアチームは事実上1〜数名体制であり、パブリック向けのツールを拡充したくてもリソースの限界があった。</p>
+<p>しかし、2025年末のクリスマス休暇にClaudeが劇的な進化を遂げたことで、世界は一変した。JaredやGary TanをはじめとするYCのパートナーたちは、かつてスタートアップを立ち上げた頃のように再びキーボードを取り、自らの手で（あるいはClaudeを駆使して）猛烈な勢いでコードを書き始めたのだ。Gary Tanに至っては、<a href="https://jiwasawa.github.io/blog_jp/posts/gstack/index.html">今年だけで数百万行のコードを一人で出荷している</a>という。</p>
+<p>現在、彼らが構築しているのは、法務、財務、採用、セールスCRMといった、スタートアップ運営に必要なあらゆるバックオフィス業務を自動化するツール群だ。毎バッチ250社もの企業に投資し、法人設立から株式発行、銀行口座開設までを処理するYCの莫大なオペレーションコストは、今やAIによって劇的に削減されつつある。</p>
+<p>さらに興味深いのは、YCが自らミッドサイズのソフトウェア企業として振る舞うことで、バッチに参加するAIスタートアップの「理想的な初期顧客」になっているという事実だ。例えば、AIコーディングツールの<a href="https://www.ycombinator.com/companies/conductor">Conductor</a>や<a href="https://www.ycombinator.com/companies/capy">Capy</a>、エージェント向けターミナルの<a href="https://www.ycombinator.com/companies/cmux">cmux</a>といったプロダクトは、Gary TanやJared Friedman自身がヘビーユーザーとなり、Slackで直接フィードバックを送ることで洗練されていった。VCが上から目線でアドバイスをするのではなく、開発現場の泥臭い課題（DNSのダウンやログの肥大化など）を共有する「ビルダー」へと回帰したことは、AI時代の投資手法として極めて合理的である。</p>
+</section>
+<section id="開発速度の爆発とarr-2mドルのニューノーマル" class="level2">
+<h2 class="anchored" data-anchor-id="開発速度の爆発とarr-2mドルのニューノーマル">開発速度の爆発と「ARR 2Mドル」のニューノーマル</h2>
+<p>AIがソフトウェア開発のベロシティをどれほど加速させているかについては、もはや語り尽くされた感があるが、YCの最新バッチで起きている現実は我々の想像を遥かに超えている。</p>
+<p>Pre-AIの時代であれば、YCの3ヶ月間でプロダクトのV1をローンチできれば上出来だった。数年かけてARR（年間経常収益）100万ドルに到達すれば、無事にSeries Aを調達できるというのが「ハッピーパス」だった。しかし現在、YC期間中のわずか3ヶ月間でARR 200万ドルを叩き出す企業が「日常的に」登場している。歴史上、こんなスピードはかつて存在しなかった。</p>
+<p>この異常な成長の背景には、開発コストの暴落に加えて、Vertical AIやAIエージェントの提供価値が従来のB2B SaaSよりも圧倒的に高いという事実がある。単なる「業務効率化ツール」ではなく、結果そのものをアウトプットするAIサービスは、顧客から従来の10倍規模の契約（ACV）を引き出している。また、開発速度が異常に速いため、初期アイデアがスベってもバッチ期間中に何度でもピボットし、あらゆるアイデアを検証し尽くす（Boil the ocean）ことが可能になった。</p>
+<p>一方で、組織構造には奇妙な「ねじれ」が生じている。ARR 1,000万ドルを突破して大型のSeries Aを調達した企業でも、チームサイズがわずか4人というケースが珍しくない。エンジニアの採用は劇的に絞られている。AIを使いこなすトップティアのエンジニア1人が、かつての100人分のコードを書けるからだ。しかし、皮肉なことに「セールス担当者」の採用は減っていない。初期段階からエンジニア1に対してセールス2という、かつてない比率の企業も現れている。AIがどれほど優秀なプロダクトを作ろうとも、B2Bのエンタープライズ顧客は依然として「人間から買いたい」という根強い欲求を持っているからだ。人間の非合理性が、逆説的に人間の雇用を守っている構図は非常に示唆に富んでいる。</p>
+</section>
+<section id="人間ではなくエージェントが欲しいものを作れ" class="level2">
+<h2 class="anchored" data-anchor-id="人間ではなくエージェントが欲しいものを作れ">「人間」ではなく「エージェントが欲しいもの」を作れ</h2>
+<p>YCの長年のモットーは “Make something people want” （人々が欲しがるものを作れ）である。しかし、Jared Friedmanはこれを裏返し、“Make something agents want” （エージェントが欲しがるものを作れ）という新たな金脈を提示した。</p>
+<p>自律的にタスクをこなすAIエージェントが普及するにつれ、彼らもまた「アイデンティティ」や「インフラ」を必要とするようになる。AgentMail（エージェント専用のメールボックス）や、AgentPhone（エージェント専用の電話番号）といったプロダクトが急成長しているのがその証拠だ。</p>
+<p>現状、インターネット上の多くのサービスはボットやスパムを排除するためにCAPTCHAなどの防御壁を張り巡らしており、AIエージェントが自律的に銀行口座を開設したり、サービスに登録したりすることは非常に困難である。最近でもAmazonがAIエージェントのアクセスをブロックしたことが話題になったが、これは裏を返せば、エージェントを歓迎するインフラ事業者にとって巨大なチャンス（対Amazonの競合優位性）となる。</p>
+<p>例えば、ホスティングDBのSupabaseは、AIエージェントが自動でデータベースを立ち上げる際のハードルを極限まで下げたことで、Claudeなどのエージェントからの「指名買い」が殺到し、爆発的な成長を遂げた。エージェントが経済活動の主体として自らの意思で決済し、サービスを選ぶ「エージェント経済」の足音は、すぐそこまで迫っている。エージェント向けに最適化された広告ビジネスが誕生する日も近いだろう。</p>
+</section>
+<section id="物理空間の制約とhard-techへの壮大な回帰" class="level2">
+<h2 class="anchored" data-anchor-id="物理空間の制約とhard-techへの壮大な回帰">物理空間の制約と、Hard Techへの壮大な回帰</h2>
+<p>ソフトウェアの世界がAIによって無限の拡張性を手に入れた一方で、それを支える物理世界（ハードウェアとインフラ）は悲鳴を上げている。</p>
+<p>現在、Instinctのようなコンシューマー向けAIモデル企業が巨額の資金調達を行っているが、その使途の大部分は「推論（Inference）の計算コスト」である。ソフトウェア企業がかつて持っていなかった重いCOGS（売上原価）を背負う時代に突入したのだ。同時に、データセンター建設を取り巻くボトルネックは、TSMCやASMLの供給力不足から、変圧器やバッテリーといった送電インフラ、さらには各国の政治的な建設反対運動にまで及んでいる。</p>
+<p>この物理的制約を突破すべく、YCバッチにおけるHard Tech企業の割合はかつての5〜10%から20%超へと跳ね上がった。そのアプローチは狂気を帯びており、かつ極めて合理的だ。</p>
+<p>コンコルドの再来を目指す超音速旅客機開発のBoom Supersonicは、機体用のジェットエンジン技術を転用して「データセンター向けの天然ガスタービン」を製造し、巨額の利益を上げながら旅客機開発の資金を稼いでいる。あるいは、<a href="https://www.starcloud.com/">Starcloud</a>は、地球上でデータセンター用の土地と電力を確保するのが絶望的になる未来を見越し、冷却や放射線対策という宇宙特有の課題を乗り越えて「軌道上にGPUデータセンターを打ち上げる」という。</p>
+<p>さらには、最新バッチの2社が「ペトリ皿の中で脳（Biological computer）を培養し、演算を行わせる」プロジェクトを進めている。人間の脳のワットあたりの演算効率（FLOPs）はシリコンチップを凌駕しているという理屈だ。これらの荒唐無稽に見えるHard Techが投資対象になり得るのも、LLMが単なるコード生成マシンを超え、「科学研究」そのものを自動化し始めているからだ。Anthropicがウェットラボを開設したように、生物学や材料工学のR&amp;Dに数万のエージェントを投入することで、技術的ブレイクスルーの速度は劇的に上がりつつある。</p>
+</section>
+<section id="moat堀という幻想の終焉" class="level2">
+<h2 class="anchored" data-anchor-id="moat堀という幻想の終焉">Moat（堀）という幻想の終焉</h2>
+<p>VCや起業家界隈では、常に「Moat（競合優位性の堀）は何か？」という問いが儀式のように繰り返されてきた。しかしJaredは、初期段階でMoatを過度に気にするのは無意味な「オーバーコレクション（行き過ぎた修正）」だと一刀両断する。</p>
+<p>コード生成コストが限りなくゼロに近づいた今、表面的なUIや機能のコピーは誰にでも一瞬でできる。しかし、StripeやDropboxがそうであったように、本当に強固なMoatは初期段階では創業者にすら見えておらず、数年間にわたる泥臭いオペレーションと顧客データの蓄積（あるいは前述したような独自のPost-trainingやインフラの最適化）の果てに事後的に形成されるものだ。</p>
+<p>OpenAIやAnthropicが提供する基盤モデルがコモディティ化しようとも、あるいはAIネイティブなソフトウェアが誰にでも作れるようになろうとも、悲観することはない。結局のところ、世界に存在する非効率を見つけ出し、エージェントであれ人間であれ、顧客が本当に求めるものを猛烈なスピードで実行し、泥臭くデリバリーし続ける実行力こそが、唯一にして最大のMoatとなるのである。</p>
+<p>YCという組織自体が、自ら率先して手を動かし、400万行のコードで自らをディスラプトすることで、その真理を証明しているのだから。</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function() {
+  // Only run on post pages
+  const path = window.location.pathname;
+  if (!path.includes('/posts/')) return;
+
+  // Normalize path for comparison (remove trailing slash, ensure index.html)
+  function normalizePath(p) {
+    p = p.replace(/\/$/, '');
+    if (!p.endsWith('.html')) p += '/index.html';
+    return p;
+  }
+
+  const currentNorm = normalizePath(path);
+
+  // Determine the base URL (handles both root and subdirectory deployments)
+  const base = document.querySelector('meta[name="quarto:offset"]');
+  const baseUrl = base ? base.content : '../..';
+
+  Promise.all([
+    fetch(baseUrl + '/listings.json').then(r => r.json()),
+    fetch(baseUrl + '/search.json').then(r => r.json())
+  ]).then(([listings, searchData]) => {
+    const items = listings[0].items;
+
+    // Build a title lookup from search.json (only top-level entries with no section)
+    const titleMap = {};
+    searchData.forEach(entry => {
+      if (!entry.section) {
+        titleMap[normalizePath('/' + entry.href)] = entry.title;
+      }
+    });
+
+    // Find current post index
+    const currentIndex = items.findIndex(item => normalizePath(item) === currentNorm);
+    if (currentIndex === -1) return;
+
+    // In listings.json, items are newest-first.
+    // "Next" = newer post (index - 1), "Previous" = older post (index + 1)
+    const newerItem = currentIndex > 0 ? items[currentIndex - 1] : null;
+    const olderItem = currentIndex < items.length - 1 ? items[currentIndex + 1] : null;
+
+    if (!newerItem && !olderItem) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'post-nav';
+    nav.setAttribute('aria-label', 'Post navigation');
+
+    const olderTitle = olderItem ? (titleMap[normalizePath(olderItem)] || 'Previous post') : '';
+    const newerTitle = newerItem ? (titleMap[normalizePath(newerItem)] || 'Next post') : '';
+
+    nav.innerHTML =
+      '<div class="post-nav-item post-nav-older">' +
+        (olderItem
+          ? '<a href="' + baseUrl + olderItem + '">' +
+              '<span class="post-nav-label">&larr; Previous</span>' +
+              '<span class="post-nav-title">' + olderTitle + '</span>' +
+            '</a>'
+          : '') +
+      '</div>' +
+      '<div class="post-nav-item post-nav-newer">' +
+        (newerItem
+          ? '<a href="' + baseUrl + newerItem + '">' +
+              '<span class="post-nav-label">Next &rarr;</span>' +
+              '<span class="post-nav-title">' + newerTitle + '</span>' +
+            '</a>'
+          : '') +
+      '</div>';
+
+    // Insert before the closing </div> of #content
+    const content = document.getElementById('quarto-document-content');
+    if (content) {
+      content.appendChild(nav);
+    }
+  }).catch(function(err) {
+    console.warn('Post navigation failed to load:', err);
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jiwasawa\.github\.io\/blog_jp");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

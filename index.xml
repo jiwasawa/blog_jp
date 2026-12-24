@@ -10,7 +10,19 @@
 <atom:link href="https://jiwasawa.github.io/blog_jp/index.xml" rel="self" type="application/rss+xml"/>
 <description>機械学習・AIに関する話題を中心に書いています。</description>
 <generator>quarto-1.11.10</generator>
-<lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Jared Friedman: YCが体現する「AIネイティブ企業」のリアル</title>
+  <dc:creator>Junichiro Iwasawa</dc:creator>
+  <link>https://jiwasawa.github.io/blog_jp/posts/yc-jared-friedman/</link>
+  <description><![CDATA[ AIネイティブ企業へと変貌を遂げたYCが、AIによる開発速度の爆発、エージェント経済の台頭、そしてHard Techへの回帰というAI時代の新たな現実と、実行力こそが唯一最大のMoatであることを解説する。 ]]></description>
+  <category>LLM</category>
+  <category>AI</category>
+  <category>Podcast</category>
+  <guid>https://jiwasawa.github.io/blog_jp/posts/yc-jared-friedman/</guid>
+  <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://jiwasawa.github.io/blog_jp/posts/yc-jared-friedman/202612241420.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
+</item>
 <item>
   <title>Neil Movva：Sail Research創業者が語る次世代Inferenceの戦い</title>
   <dc:creator>Junichiro Iwasawa</dc:creator>
@@ -120,19 +132,6 @@
   <guid>https://jiwasawa.github.io/blog_jp/posts/g2i-gabe/</guid>
   <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
   <media:content url="https://jiwasawa.github.io/blog_jp/posts/g2i-gabe/202612052244.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
-</item>
-<item>
-  <title>Amazon Ergoの衝撃とAI地政学：2027年に向けたUSオープンモデルの逆襲とRSIの虚実</title>
-  <dc:creator>Junichiro Iwasawa</dc:creator>
-  <link>https://jiwasawa.github.io/blog_jp/posts/interconnects-nathan-florian-202611/</link>
-  <description><![CDATA[ Amazon Ergoの登場、Revenue Shareライセンス、AI地政学、そしてRSIの虚実を深掘りし、2027年に向かうAI業界の動向を批判的に分析する。 ]]></description>
-  <category>LLM</category>
-  <category>AI</category>
-  <category>Podcast</category>
-  <category>Interconnects AI</category>
-  <guid>https://jiwasawa.github.io/blog_jp/posts/interconnects-nathan-florian-202611/</guid>
-  <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://jiwasawa.github.io/blog_jp/posts/interconnects-nathan-florian-202611/202612052238.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 </channel>
 </rss>
