@@ -154,6 +154,7 @@ gtag('config', 'G-8BXHXPDSCJ', { 'anonymize_ip': true});
                 <div class="quarto-category">LLM</div>
                 <div class="quarto-category">AI</div>
                 <div class="quarto-category">Podcast</div>
+                <div class="quarto-category">Unsupervised Learning Podcast</div>
               </div>
                   </div>
   </div>
@@ -190,8 +191,8 @@ gtag('config', 'G-8BXHXPDSCJ', { 'anonymize_ip': true});
 
 
 
-<p>RedpointのJacob Effronらがホストを務める<a href="https://youtu.be/1MBBvIXVrUQ?si=vqGRHp4sDvExVRJp">「Unsupervised Learning」</a>に、Sail Research創業者のNeil Movvaが出演した。彼の口から語られたのは、キラキラとしたAIの未来予想図などではなく、深夜のWhatsAppで数千万ドルが飛び交い、実態のわからないブローカーが暗躍する、まさにWild West（西部開拓時代）と化したAI Compute市場の泥臭い現実である。</p>
-<p>本稿では、このpodcastでのMovvaのディープな洞察を手がかりに、GPU調達の生々しい実態から、電力・データセンター制約に対するハック、迫り来るHeterogeneous Compute（異種計算環境）によるInference（推論）市場の再編について分析していく。</p>
+<p>RedpointのJacob Effronらがホストを務める「<a href="https://youtu.be/1MBBvIXVrUQ?si=vqGRHp4sDvExVRJp">Unsupervised Learning</a>」に、Sail Research創業者のNeil Movvaが出演した。彼の口から語られたのは、キラキラとしたAIの未来予想図などではなく、深夜のWhatsAppで数千万ドルが飛び交い、実態のわからないブローカーが暗躍する、まさに西部開拓時代と化したAI Compute市場の泥臭い現実である。</p>
+<p>本稿では、このpodcastでのMovvaのディープな洞察を手がかりに、GPU調達の生々しい実態から、電力・データセンター制約に対するハック、迫り来るHeterogeneous ComputeによるInference（推論）市場の再編について分析していく。</p>
 <section id="万ドルを振り込むまで何も現実ではないブローカーが跋扈するgpu市場" class="level2">
 <h2 class="anchored" data-anchor-id="万ドルを振り込むまで何も現実ではないブローカーが跋扈するgpu市場">「3000万ドルを振り込むまで何も現実ではない」：ブローカーが跋扈するGPU市場</h2>
 <p>世間ではAIモデルの性能やパラメータ数ばかりが取り沙汰されるが、物理的なチップを確保できなければすべては机上の空論である。Movvaが明かすCompute調達の現場は、洗練されたB2B取引のイメージからは程遠い。</p>
@@ -201,9 +202,9 @@ gtag('config', 'G-8BXHXPDSCJ', { 'anonymize_ip': true});
 </section>
 <section id="anthropicと戦うなmegawattあたりの収益という呪縛" class="level2">
 <h2 class="anchored" data-anchor-id="anthropicと戦うなmegawattあたりの収益という呪縛">Anthropicと戦うな：Megawattあたりの収益という呪縛</h2>
-<p>GPUを無事に確保できたとして、次に立ち塞がるのが電力（Power）とデータセンターの壁だ。米中間選挙などの政治的な動きもあり、人口密集地の近くに巨大なデータセンターを建設する許可を得ることは絶望的になりつつある。</p>
+<p>GPUを無事に確保できたとして、次に立ち塞がるのが電力とデータセンターの壁だ。米中間選挙などの政治的な動きもあり、人口密集地の近くに巨大なデータセンターを建設する許可を得ることは絶望的になりつつある。</p>
 <p>マクロ投資家たちは、AI企業を評価する際に「Megawattあたりの収益（Dollars per Megawatt）」という指標を好んで使う。この指標において、独自モデルを展開するAnthropicやOpenAIに勝てる企業は存在しない。彼らは圧倒的な資金力で、最高性能のチップ（B300など）と、最も条件の良いメガデータセンターの電力を独占しようとする。</p>
-<p>しかし、オープンソースモデルのInference基盤を提供するSail Researchのアプローチは全く異なる。「AnthropicとMegawattあたりの収益で競うつもりはないし、そもそも同じMegawattを買うつもりもない」とMovvaは言い切る。</p>
+<p>しかし、オープンモデルのInference基盤を提供するSail Researchのアプローチは全く異なる。「AnthropicとMegawattあたりの収益で競うつもりはないし、そもそも同じMegawattを買うつもりもない」とMovvaは言い切る。</p>
 <p>1 Gigawattの巨大データセンターを一つ建設するのは不可能に近くても、中西部などの辺境の土地に1 MegawattのModular Data Centerを1000個分散配置することなら可能である。Anthropicが目を向けないような分散された電力（Distributed Watts）を拾い集め、そこそこの効率で稼働させる。これがCompute市場におけるゲリラ戦の基本構造だ。</p>
 <p>同様の論理はTSMCの最新プロセスノードにも当てはまる。仮に3nmや5nmの最先端プロセスが逼迫したとしても、Ampere世代（7nm）のような一世代前のプロセスノードに、現代のアーキテクチャ設計をバックポートするというアプローチが考えられる。Performance per Watt（電力あたりの性能）では2倍劣るかもしれないが、供給量が豊富で安価であれば、力技でカバーできる。制約のボトルネックを別のリソースにずらすことこそが、インフラ・スタートアップの生存戦略である。</p>
 </section>
@@ -218,7 +219,7 @@ gtag('config', 'G-8BXHXPDSCJ', { 'anonymize_ip': true});
 <h2 class="anchored" data-anchor-id="inference市場はtoken-factoryへの純粋な経済戦へ">Inference市場は「Token Factory」への純粋な経済戦へ</h2>
 <p>一方で、特にInference市場においては、2028年までに過半数が非NVIDIA製チップによって処理されるようになるとMovvaは予測する。</p>
 <p>Training（学習）においては、一回の実行に巨額のコストがかかるため、誰もNVIDIA以外のチップで失敗するリスク（Binary risk）を負いたがらない。しかしInferenceは純粋な経済合理性のゲームである。特定のワークロードに対して、NVIDIAの万能チップ（B300など）を使うのはあまりにもオーバースペックであり、高コストすぎるとMovvaは指摘する。</p>
-<p>オープンモデルの台頭により、今後のInference基盤は、多様な特性を持つ尖ったチップ群（Spiky chips）をモザイク状に組み合わせ、ワークロードを最適にルーティングする「Token Factory」へと進化していくだろう。OpenRouterのデータによれば、すでにTokenのボリューム（トラフィック）の70%はオープンソースモデルが占めており、Frontierモデル（OpenAI等）は30%に過ぎない（ただし、売上はその逆でFrontierが70%を占める）。</p>
+<p>オープンモデルの台頭により、今後のInference基盤は、多様な特性を持つ尖ったチップ群（Spiky chips）をモザイク状に組み合わせ、ワークロードを最適にルーティングする「Token Factory」へと進化していくだろう。OpenRouterのデータによれば、すでにTokenのボリューム（トラフィック）の70%はオープンモデルが占めており、Frontierモデル（OpenAI等）は30%に過ぎない（ただし、売上はその逆でFrontierが70%を占める）。</p>
 <p>この「Megawattあたりの売上は低いが、圧倒的なボリュームがある市場」こそが、次なる主戦場である。稼働していないアイドル状態のGPUを世界中からハイフレクエンシー・トレーディング（HFT）のように買い叩き、非同期（Async）で遅延を許容する代わりに超低コストで推論を提供する。それこそが、Hyperscalerとは異なる戦い方を選ぶ次世代インフラ企業の勝ち筋なのだ。</p>
 <p>誰もがAIエージェントの賢さや、次世代LLMのベンチマークに目を奪われている間にも、水面下では泥臭く、そして極めて高度なハードウェアとネットワークの経済戦が進行している。WhatsAppで飛び交う怪しいブローカーのメッセージの先にこそ、AIインフラのリアルが存在しているのである。</p>
 
